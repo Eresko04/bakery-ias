@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Производство</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="content">
+    <h1>Производственные задания</h1>
+    <p><a href="/">Вернуться на главную</a></p>
+    <p>
+        <a href="{{ url_for('main.create_production_order') }}">
+            + Создать производственный заказ
+        </a>
+    </p>
+    <table>
+        <tr><th>Номер</th><th>Торговая точка</th><th>Дата</th><th>Статус</th></tr>
+        {% for order in orders %}
+        <tr>
+            {% if order.status == "Запланирован" %}
+            <form method="POST"
+                action="{{ url_for('main.start_production', order_id=order.order_id) }}">
+                <button type="submit">Запустить производство</button>
+            </form>
+            {% elif order.status == "Ожидает контроля качества" %}
+                <span>Ожидает контроля качества</span>
+            {% else %}
+                <span>{{ order.status }}</span>
+            {% endif %}
+            <td>{{ order.order_id }}</td>
+            <td>{{ order.outlet_id }}</td>
+            <td>{{ order.planned_date }}</td>
+            <td>{{ order.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Заказы отсутствуют</td></tr>
+        {% endfor %}
+    </table>
+</main>
+</body>
+</html>

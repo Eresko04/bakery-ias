@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Складской учёт — BAKERY</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="content">
+
+    <header class="topbar">
+        <div>
+            <h1>Складской учёт</h1>
+            <p>Контроль запасов сырья и складских партий</p>
+        </div>
+
+        <a href="{{ url_for('main.index') }}">На главную</a>
+    </header>
+
+    <section class="welcome">
+        <h2>Остатки сырья</h2>
+        <p>
+            <a href="{{ url_for('main.receive_material') }}">
+                + Зарегистрировать поступление
+            </a>
+        </p>
+        <p>
+            <a href="{{ url_for('main.warehouse_batches') }}">
+                Просмотреть партии сырья и сроки годности
+            </a>
+        </p>
+        <p>
+            Информация о количестве сырья на складе,
+            минимальных запасах и поступивших партиях.
+        </p>
+    </section>
+
+    <section class="table-section">
+
+        <div class="section-heading">
+            <h2>Складские запасы</h2>
+            <span>Текущие данные</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Название сырья</th>
+                    <th>Единица</th>
+                    <th>Остаток</th>
+                    <th>Минимальный запас</th>
+                    <th>Количество партий</th>
+                    <th>Состояние</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in warehouse_data %}
+                <tr>
+                    <td>{{ item.material.name }}</td>
+                    <td>{{ item.material.unit }}</td>
+                    <td>{{ item.balance }}</td>
+                    <td>{{ item.material.min_stock }}</td>
+                    <td>{{ item.batch_count }}</td>
+                    <td>
+                        {% if item.is_low %}
+                            <span class="status">Низкий запас</span>
+                        {% else %}
+                            <span class="status">В норме</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">Данные отсутствуют</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </section>
+
+    <footer>
+        Информационно-аналитическая система сети пекарен
+    </footer>
+
+</main>
+
+</body>
+</html>

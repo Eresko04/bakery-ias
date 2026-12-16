@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контроль качества</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <main class="content">
+
+        <h1>Контроль качества продукции</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <h2>Партии, ожидающие проверки</h2>
+
+        {% if pending_data %}
+            {% for entry in pending_data %}
+                <div class="card">
+                    <h3>{{ entry.product.name }}</h3>
+
+                    <p>Номер партии: {{ entry.batch.batch_number }}</p>
+                    <p>Заказ №{{ entry.order.order_id }}</p>
+                    <p>Торговая точка: {{ entry.outlet.name }}</p>
+                    <p>Количество: {{ entry.batch.quantity }}</p>
+                    <p>Дата производства:
+                        {{ entry.batch.production_date.strftime('%d.%m.%Y %H:%M') }}
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('main.check_production_batch', batch_id=entry.batch.production_batch_id) }}">
+
+                        <p>
+                            <label>Результат проверки:</label><br>
+                            <select name="result" required>
+                                <option value="">Выберите результат</option>
+                                <option value="Годен">Годен</option>
+                                <option value="Брак">Брак</option>
+                            </select>
+                        </p>
+
+                        <p>
+                            <label>Комментарий:</label><br>
+                            <textarea name="comments"
+                                      rows="3"
+                                      placeholder="Замечания по качеству"></textarea>
+                        </p>
+
+                        <button type="submit">Сохранить результат</button>
+                    </form>
+                </div>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>Нет партий, ожидающих проверки.</p>
+        {% endif %}
+
+        <h2>История проверок</h2>
+
+        {% if checks %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Номер проверки</th>
+                        <th>Партия</th>
+                        <th>Дата</th>
+                        <th>Результат</th>
+                        <th>Комментарий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for check in checks %}
+                        <tr>
+                            <td>{{ check.check_id }}</td>
+                            <td>{{ check.production_batch_id }}</td>
+                            <td>{{ check.check_date.strftime('%d.%m.%Y %H:%M') }}</td>
+                            <td>{{ check.result }}</td>
+                            <td>{{ check.comments or '—' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Проверки ещё не проводились.</p>
+        {% endif %}
+
+        <p>
+            <a href="{{ url_for('main.index') }}">На главную</a>
+        </p>
+
+    </main>
+</div>
+
+</body>
+</html>

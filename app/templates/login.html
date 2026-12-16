@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в ИАС</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <div class="login-logo">B</div>
+
+        <h1>BAKERY</h1>
+        <p class="login-subtitle">
+            Информационно-аналитическая система
+        </p>
+
+        <h2>Вход в систему</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="login">Логин</label>
+            <input
+                type="text"
+                id="login"
+                name="login"
+                placeholder="Введите логин"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Пароль</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Введите пароль"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Войти</button>
+        </form>
+
+        <p class="login-footer">
+            Система управления сетью пекарен
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

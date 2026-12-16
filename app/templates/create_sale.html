@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление продажи — ИАС</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <main class="content">
+        <h1>Оформление продажи</h1>
+
+        <p>
+            <a href="{{ url_for('main.sales_page') }}">← К списку продаж</a>
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            {% if not is_seller %}
+                <label for="outlet_id">Торговая точка:</label>
+                <select name="outlet_id" id="outlet_id" required>
+                    <option value="">Выберите торговую точку</option>
+                    {% for outlet in outlets %}
+                        <option value="{{ outlet.outlet_id }}">
+                            {{ outlet.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            {% else %}
+                <p>
+                    <strong>Торговая точка:</strong>
+                    {{ outlets[0].name }}
+                </p>
+            {% endif %}
+
+            <h2>Товары</h2>
+
+            {% for i in range(5) %}
+                <div class="sale-row">
+                    <label>Товар {{ i + 1 }}:</label>
+                    <select name="product_id[]">
+                        <option value="">Не выбрано</option>
+                        {% for product in products %}
+                            <option value="{{ product.product_id }}">
+                                {{ product.name }} — {{ product.sale_price }} руб.
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Количество:</label>
+                    <input
+                        type="number"
+                        name="quantity[]"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Количество"
+                    >
+                </div>
+                <hr>
+            {% endfor %}
+
+            <p>
+                <button type="submit">Оформить продажу</button>
+            </p>
+        </form>
+    </main>
+</div>
+
+</body>
+</html>

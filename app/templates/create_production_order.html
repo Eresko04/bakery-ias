@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание производственного заказа</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <main class="content">
+
+        <h1>Создание производственного заказа</h1>
+        <p>Заполните данные для планирования выпуска продукции.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <h2>Основные сведения</h2>
+
+            <p>
+                <label for="outlet_id">Торговая точка:</label><br>
+                <select name="outlet_id" id="outlet_id" required>
+                    <option value="">Выберите торговую точку</option>
+                    {% for outlet in outlets %}
+                        <option value="{{ outlet.outlet_id }}">
+                            {{ outlet.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label for="planned_date">Дата производства:</label><br>
+                <input type="date" name="planned_date"
+                       id="planned_date" required>
+            </p>
+
+            <h2>Состав заказа</h2>
+
+            <div id="product-rows">
+                <div class="product-row">
+                    <p>
+                        <label>Изделие:</label><br>
+                        <select name="product_id[]" required>
+                            <option value="">Выберите изделие</option>
+                            {% for product in products %}
+                                <option value="{{ product.product_id }}">
+                                    {{ product.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </p>
+
+                    <p>
+                        <label>Количество:</label><br>
+                        <input type="number" name="quantity[]"
+                               min="1" step="1" required>
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                <button type="button" onclick="addProductRow()">
+                    + Добавить изделие
+                </button>
+            </p>
+
+            <p>
+                <button type="submit">Создать заказ</button>
+                <a href="{{ url_for('main.production_page') }}">
+                    Отмена
+                </a>
+            </p>
+
+        </form>
+
+    </main>
+</div>
+
+<script>
+function addProductRow() {
+    const container = document.getElementById("product-rows");
+
+    const row = document.createElement("div");
+    row.className = "product-row";
+
+    row.innerHTML = `
+        <hr>
+        <p>
+            <label>Изделие:</label><br>
+            <select name="product_id[]" required>
+                <option value="">Выберите изделие</option>
+                {% for product in products %}
+                    <option value="{{ product.product_id }}">
+                        {{ product.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label>Количество:</label><br>
+            <input type="number" name="quantity[]"
+                   min="1" step="1" required>
+        </p>
+
+        <button type="button" onclick="this.parentElement.remove()">
+            Удалить изделие
+        </button>
+    `;
+
+    container.appendChild(row);
+}
+</script>
+
+</body>
+</html>

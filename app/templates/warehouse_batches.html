@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Партии сырья</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">ИАС ПЕКАРНИ</div>
+        <nav>
+            <a href="{{ url_for('main.index') }}">Главная</a>
+            <a href="{{ url_for('main.warehouse_page') }}">Склад</a>
+            <a href="{{ url_for('main.production_page') }}">Производство</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <h1>Партии сырья</h1>
+
+        <p>
+            <a href="{{ url_for('main.warehouse_page') }}">← Назад на склад</a>
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Номер партии</th>
+                        <th>Сырьё</th>
+                        <th>Поставщик</th>
+                        <th>Дата поступления</th>
+                        <th>Срок годности</th>
+                        <th>Остаток</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in batch_data %}
+                    <tr>
+                        <td>{{ item.batch.batch_number }}</td>
+                        <td>{{ item.material.name }}</td>
+                        <td>
+                            {{ item.supplier.name if item.supplier else 'Не указан' }}
+                        </td>
+                        <td>{{ item.batch.received_date.strftime('%d.%m.%Y') }}</td>
+                        <td>
+                            {{ item.batch.expiry_date.strftime('%d.%m.%Y')
+                               if item.batch.expiry_date else 'Не указан' }}
+                        </td>
+                        <td>
+                            {{ item.batch.quantity_remaining }}
+                            {{ item.material.unit }}
+                        </td>
+                        <td>
+                            {% if item.expired %}
+                                <span class="status-error">Просрочено</span>
+                            {% elif item.expires_soon %}
+                                <span class="status-warning">Скоро истекает</span>
+                            {% else %}
+                                <span class="status-success">Норма</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.batch.quantity_remaining > 0 %}
+                            <a href="{{ url_for('main.writeoff_material', batch_id=item.batch.batch_id) }}">
+                                Списать
+                            </a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8">Партии сырья пока отсутствуют.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

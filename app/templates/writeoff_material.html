@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Списание сырья</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">ИАС ПЕКАРНИ</div>
+        <nav>
+            <a href="{{ url_for('main.index') }}">Главная</a>
+            <a href="{{ url_for('main.warehouse_page') }}">Склад</a>
+            <a href="{{ url_for('main.production_page') }}">Производство</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <h1>Списание сырья</h1>
+
+        <p>
+            <a href="{{ url_for('main.warehouse_batches') }}">← Назад к партиям</a>
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="card">
+            <h2>Информация о партии</h2>
+
+            <p><strong>Сырьё:</strong> {{ material.name }}</p>
+            <p><strong>Номер партии:</strong> {{ batch.batch_number }}</p>
+            <p><strong>Доступно:</strong>
+                {{ batch.quantity_remaining }} {{ material.unit }}
+            </p>
+
+            <h2>Данные списания</h2>
+
+            <form method="POST">
+                <label>Количество для списания</label>
+                <input
+                    type="number"
+                    name="quantity"
+                    min="0.001"
+                    max="{{ batch.quantity_remaining }}"
+                    step="0.001"
+                    required
+                >
+
+                <label>Причина списания</label>
+                <textarea
+                    name="reason"
+                    rows="4"
+                    required
+                    placeholder="Например: истечение срока годности"
+                ></textarea>
+
+                <button type="submit">Зарегистрировать списание</button>
+            </form>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

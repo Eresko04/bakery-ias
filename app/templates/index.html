@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ИАС — Панель управления</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">B</span>
+            <div>
+                <strong>BAKERY</strong>
+                <small>Информационная система</small>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="{{ url_for('main.index') }}">
+                Главная панель
+            </a>
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель"] %}
+            <a href="{{ url_for('main.outlets_page') }}">
+                Торговые точки
+            </a>
+            {% endif %}
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель", "Заведующий складом"] %}
+            <a href="{{ url_for('main.warehouse_page') }}">
+                Склад и сырьё
+            </a>
+            {% endif %}
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель", "Технолог"] %}
+            <a href="{{ url_for('main.production_page') }}">
+                Производство
+            </a>
+            {% endif %}
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель", "Контролер качества"] %}
+            <a href="{{ url_for('main.quality_page') }}">
+                Контроль качества
+            </a>
+            {% endif %}
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель", "Продавец"] %}
+            <a href="{{ url_for('main.sales_page') }}">
+                Продажи
+            </a>
+            {% endif %}
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель"] %}
+                <a href="{{ url_for('main.analytics_page') }}">
+                    Аналитика и отчёты
+                </a>
+                <a href="{{ url_for('main.analytics_monitoring_page') }}">
+                    Мониторинг ИАС
+                </a>
+            {% endif %}
+
+            {% if current_user.role.role_name in ["Администратор", "Руководитель"] %}
+                <a href="{{ url_for('main.audit_log_page') }}">
+                    Журнал действий
+                </a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-footer">
+            ИАС сети пекарен
+
+
+            Учебный проект
+        </div>
+
+    </aside>
+
+    <main class="content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Панель управления</h1>
+                <p>Общая информация о работе сети пекарен</p>
+            </div>
+
+            <div class="user-info">
+                <div>
+                    <strong>{{ current_user.full_name }}</strong>
+
+
+                    <small>{{ current_user.role.role_name }}</small>
+                </div>
+
+                <a href="{{ url_for('main.logout') }}">Выйти</a>
+            </div>
+
+        </header>
+
+        <section class="welcome">
+
+            <h2>Добро пожаловать!</h2>
+
+            <p>
+                Здесь собраны основные показатели деятельности
+                сети и информация о её торговых точках.
+            </p>
+
+        </section>
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <span>Торговые точки</span>
+                <strong>{{ outlet_count }}</strong>
+                <small>Всего объектов сети</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Ассортимент</span>
+                <strong>{{ product_count }}</strong>
+                <small>Виды продукции</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Сырьё</span>
+                <strong>{{ material_count }}</strong>
+                <small>Виды материалов</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Заказы производства</span>
+                <strong>{{ order_count }}</strong>
+                <small>Всего заказов</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Продажи</span>
+                <strong>{{ sale_count }}</strong>
+                <small>Зарегистрированные операции</small>
+            </div>
+
+        </section>
+
+        {% if current_user.role.role_name in ["Администратор", "Руководитель"] %}
+
+        <section class="table-section">
+
+            <div class="section-heading">
+                <h2>Торговые точки сети</h2>
+                <span>Список объектов</span>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Название</th>
+                        <th>Адрес</th>
+                        <th>Телефон</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for outlet in outlets %}
+                    <tr>
+                        <td>{{ outlet.outlet_id }}</td>
+                        <td>{{ outlet.name }}</td>
+                        <td>{{ outlet.address or "Не указан" }}</td>
+                        <td>{{ outlet.phone or "Не указан" }}</td>
+                        <td>
+                            <span class="status">
+                                {{ outlet.status }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5">
+                            Торговые точки не найдены
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        {% endif %}
+
+        <footer>
+            Информационно-аналитическая система сети пекарен
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Аналитика — ИАС</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .analytics-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .analytics-card h3 {
+            margin-top: 0;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .analytics-value {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            height: 350px;
+        }
+
+        .chart-list { height: auto; min-height: 120px; max-height: 430px; overflow-y: auto; }
+        .chart-row { display: grid; grid-template-columns: 105px minmax(70px, 1fr) 120px; gap: 12px; align-items: center; margin: 10px 0; font-size: 13px; }
+        .chart-label { color: #555; }
+        .chart-track { height: 13px; background: #f0eee9; border-radius: 20px; overflow: hidden; }
+        .chart-fill { height: 100%; border-radius: 20px; min-width: 0; }
+        .revenue-fill { background: #98704f; }
+        .quantity-fill { background: #6d8b78; }
+        .analytics-navigation a { display: inline-block; padding: 10px 14px; border-radius: 8px; background: #eee8df; color: #654b35; text-decoration: none; font-weight: 600; }
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .filter-form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            padding: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 30px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f3f3f3;
+        }
+
+        @media (max-width: 600px) {
+            .chart-container { height: auto; padding: 10px; }
+            .chart-row { grid-template-columns: 75px minmax(45px, 1fr) 85px; gap: 6px; font-size: 11px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+    <main class="content">
+
+        <h1>Аналитика и отчётность</h1>
+        <p class="analytics-navigation">
+            <a href="{{ url_for('main.analytics_monitoring_page') }}">Мониторинг ETL и качества данных →</a>
+        </p>
+
+        <p>
+            <a href="{{ url_for('main.index') }}">
+                ← На главную
+            </a>
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <h2>Параметры отчёта</h2>
+
+        <form method="GET" class="filter-form">
+
+            <div>
+                <label for="start_date">Начальная дата:</label>
+                <input
+                    type="date"
+                    id="start_date"
+                    name="start_date"
+                    value="{{ start_date }}"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="end_date">Конечная дата:</label>
+                <input
+                    type="date"
+                    id="end_date"
+                    name="end_date"
+                    value="{{ end_date }}"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="outlet_id">Торговая точка:</label>
+                <select name="outlet_id" id="outlet_id">
+                    <option value="">Вся сеть</option>
+
+                    {% for outlet in outlets %}
+                        <option
+                            value="{{ outlet.outlet_id }}"
+                            {% if selected_outlet == outlet.outlet_id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ outlet.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">
+                Сформировать отчёт
+            </button>
+
+        </form>
+
+        <h2>Основные показатели</h2>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <h3>Общая выручка</h3>
+                <div class="analytics-value">
+                    {{ "%.2f"|format(total_revenue) }} ₽
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Количество продаж</h3>
+                <div class="analytics-value">
+                    {{ sale_count }}
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Средний чек</h3>
+                <div class="analytics-value">
+                    {{ "%.2f"|format(average_check) }} ₽
+                </div>
+            </div>
+
+        </div>
+
+        <h2>Динамика выручки</h2>
+
+        <div class="chart-container chart-list">
+            {% set max_revenue = daily_revenue|map('float')|max if daily_revenue else 0 %}
+            {% for label in daily_labels %}
+                {% set value = daily_revenue[loop.index0] %}
+                <div class="chart-row">
+                    <span class="chart-label">{{ label }}</span>
+                    <div class="chart-track"><div class="chart-fill revenue-fill" style="width: {{ (value / max_revenue * 100) if max_revenue else 0 }}%"></div></div>
+                    <strong>{{ "%.2f"|format(value) }} ₽</strong>
+                </div>
+            {% endfor %}
+            {% if not daily_labels %}<p>Нет данных за выбранный период.</p>{% endif %}
+        </div>
+
+        <h2>Динамика количества проданной продукции</h2>
+
+        <div class="chart-container chart-list">
+            {% set max_quantity = daily_quantity|map('float')|max if daily_quantity else 0 %}
+            {% for label in daily_labels %}
+                {% set value = daily_quantity[loop.index0] %}
+                <div class="chart-row">
+                    <span class="chart-label">{{ label }}</span>
+                    <div class="chart-track"><div class="chart-fill quantity-fill" style="width: {{ (value / max_quantity * 100) if max_quantity else 0 }}%"></div></div>
+                    <strong>{{ "%.2f"|format(value) }} шт.</strong>
+                </div>
+            {% endfor %}
+            {% if not daily_labels %}<p>Нет данных за выбранный период.</p>{% endif %}
+        </div>
+
+        <h2>Выручка по торговым точкам</h2>
+
+        {% if outlet_stats %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Торговая точка</th>
+                        <th>Количество продаж</th>
+                        <th>Выручка, руб.</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in outlet_stats %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.sale_count }}</td>
+                            <td>{{ "%.2f"|format(item.revenue) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>За выбранный период продаж нет.</p>
+        {% endif %}
+
+        <h2>Популярность продукции</h2>
+
+        {% if product_stats %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Продукция</th>
+                        <th>Продано, шт.</th>
+                        <th>Выручка, руб.</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in product_stats %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ "%.2f"|format(item.quantity) }}</td>
+                            <td>{{ "%.2f"|format(item.revenue) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Данные о продажах отсутствуют.</p>
+        {% endif %}
+
+    </main>
+</div>
+
+
+
+</body>
+</html>

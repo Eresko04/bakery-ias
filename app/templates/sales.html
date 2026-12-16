@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продажи — ИАС</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <main class="content">
+        <h1>Учёт продаж</h1>
+
+        <p>
+            <a href="{{ url_for('main.index') }}">← На главную</a>
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% if can_create %}
+            <p>
+                <a href="{{ url_for('main.create_sale') }}">
+                    + Оформить продажу
+                </a>
+            </p>
+        {% endif %}
+
+        <h2>История продаж</h2>
+
+        {% if sales_data %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>№ продажи</th>
+                        <th>Дата и время</th>
+                        <th>Торговая точка</th>
+                        <th>Сотрудник</th>
+                        <th>Сумма, руб.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in sales_data %}
+                        <tr>
+                            <td>{{ item.sale.sale_id }}</td>
+                            <td>{{ item.sale.sale_date.strftime('%d.%m.%Y %H:%M') }}</td>
+                            <td>{{ item.outlet.name if item.outlet else '—' }}</td>
+                            <td>{{ item.user.full_name if item.user else '—' }}</td>
+                            <td>{{ "%.2f"|format(item.sale.total_amount) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Продаж пока нет.</p>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Поступление сырья — BAKERY</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="content">
+
+    <header class="topbar">
+        <div>
+            <h1>Поступление сырья</h1>
+            <p>Регистрация новой партии на складе</p>
+        </div>
+
+        <a href="{{ url_for('main.warehouse_page') }}">
+            Вернуться на склад
+        </a>
+    </header>
+
+    <section class="welcome">
+        <h2>Новая партия</h2>
+        <p>Заполните информацию о поступившем сырье.</p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="table-section">
+
+        <form method="POST">
+
+            <p>
+                <label>Сырьё</label><br>
+                <select name="material_id" required>
+                    <option value="">Выберите сырьё</option>
+                    {% for material in materials %}
+                        <option value="{{ material.material_id }}">
+                            {{ material.name }} ({{ material.unit }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label>Поставщик</label><br>
+                <select name="supplier_id" required>
+                    <option value="">Выберите поставщика</option>
+                    {% for supplier in suppliers %}
+                        <option value="{{ supplier.supplier_id }}">
+                            {{ supplier.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label>Номер партии</label><br>
+                <input type="text" name="batch_number"
+                       placeholder="Например, BATCH-001" required>
+            </p>
+
+            <p>
+                <label>Дата поступления</label><br>
+                <input type="date" name="received_date" required>
+            </p>
+
+            <p>
+                <label>Срок годности</label><br>
+                <input type="date" name="expiry_date">
+            </p>
+
+            <p>
+                <label>Количество</label><br>
+                <input type="number" name="quantity"
+                       step="0.001" min="0.001"
+                       placeholder="Например, 50" required>
+            </p>
+
+            <button type="submit">Зарегистрировать поступление</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        Информационно-аналитическая система сети пекарен
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Журнал действий — ИАС</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .audit-filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .audit-filters label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .audit-filters input,
+        .audit-filters select {
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .audit-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .audit-table th,
+        .audit-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .audit-table th {
+            background: #f2f2f2;
+        }
+
+        .audit-count {
+            margin: 15px 0;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+    <main class="content">
+
+        <h1>Журнал действий пользователей</h1>
+
+        <p>
+            <a href="{{ url_for('main.index') }}">
+                ← На главную
+            </a>
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <h2>Фильтры журнала</h2>
+
+        <form method="GET" class="audit-filters">
+
+            <div>
+                <label for="start_date">С:</label>
+                <input
+                    type="date"
+                    id="start_date"
+                    name="start_date"
+                    value="{{ start_date }}"
+                >
+            </div>
+
+            <div>
+                <label for="end_date">По:</label>
+                <input
+                    type="date"
+                    id="end_date"
+                    name="end_date"
+                    value="{{ end_date }}"
+                >
+            </div>
+
+            <div>
+                <label for="user_id">Пользователь:</label>
+                <select id="user_id" name="user_id">
+                    <option value="">Все пользователи</option>
+
+                    {% for user in users %}
+                        <option
+                            value="{{ user.user_id }}"
+                            {% if selected_user|string == user.user_id|string %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ user.full_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="action">Тип действия:</label>
+                <input
+                    type="text"
+                    id="action"
+                    name="action"
+                    value="{{ selected_action }}"
+                    placeholder="Например, продажа"
+                >
+            </div>
+
+            <button type="submit">
+                Применить фильтры
+            </button>
+
+            <a href="{{ url_for('main.audit_log_page') }}">
+                Сбросить
+            </a>
+
+        </form>
+
+        <h2>История операций</h2>
+
+        <p class="audit-count">
+            Отображается записей: {{ logs|length }}
+            (максимум 500)
+        </p>
+
+        <div class="audit-table-wrapper">
+
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дата и время</th>
+                        <th>Пользователь</th>
+                        <th>Действие</th>
+                        <th>Объект</th>
+                        <th>ID объекта</th>
+                        <th>Подробности</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                        <tr>
+                            <td>{{ log.log_id }}</td>
+
+                            <td>
+                                {{ log.action_date.strftime("%d.%m.%Y %H:%M:%S") if log.action_date else "—" }}
+                            </td>
+
+                            <td>{{ log.user_name }}</td>
+
+                            <td>{{ log.action }}</td>
+
+                            <td>{{ log.entity_name or "—" }}</td>
+
+                            <td>{{ log.entity_id or "—" }}</td>
+
+                            <td>{{ log.details or "—" }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7">
+                                Записи в журнале отсутствуют.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

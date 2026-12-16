@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мониторинг аналитики — ИАС</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .monitor-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+        .monitor-link { display:inline-block; padding:9px 13px; background:#eee8df; color:#654b35; border-radius:8px; text-decoration:none; font-weight:600; }
+        .monitor-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin:22px 0; }
+        .monitor-card { background:#fff; border:1px solid #e5e0d8; border-radius:12px; padding:18px; box-shadow:0 3px 12px rgba(40,30,20,.04); }
+        .monitor-card span { display:block; color:#777; font-size:13px; margin-bottom:8px; }
+        .monitor-card strong { display:block; color:#302b26; font-size:25px; }
+        .monitor-section { background:#fff; border:1px solid #e5e0d8; border-radius:12px; padding:20px; margin:20px 0; overflow-x:auto; }
+        .state { display:inline-block; border-radius:20px; padding:5px 10px; font-size:12px; font-weight:700; }
+        .state-success { background:#e4f2e8; color:#28633b; }
+        .state-failed { background:#fae7e5; color:#9a342c; }
+        .state-other { background:#eeeae4; color:#665b50; }
+        .loaded-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:14px; }
+        .loaded-item { background:#f7f5f1; border-radius:8px; padding:12px; }
+        .loaded-item span { display:block; color:#777; font-size:12px; }
+        .loaded-item strong { font-size:20px; }
+        .monitor-table { width:100%; border-collapse:collapse; min-width:560px; }
+        .monitor-table th,.monitor-table td { padding:11px 12px; border-bottom:1px solid #eee9e2; text-align:left; }
+        .monitor-table th { background:#f7f5f1; color:#5f554a; }
+        .muted { color:#777; }
+        .error-box { background:#fff0ee; color:#8d2e25; border:1px solid #f0c7c1; padding:14px; border-radius:8px; overflow-wrap:anywhere; }
+        @media(max-width:600px){ .monitor-section{padding:13px;} .monitor-card strong{font-size:21px;} }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <main class="content">
+        <div class="monitor-head">
+            <div>
+                <h1>Мониторинг аналитической системы</h1>
+                <p class="muted">Состояние ETL-процесса и качество данных в аналитическом хранилище.</p>
+            </div>
+            <div>
+                <a class="monitor-link" href="{{ url_for('main.analytics_page') }}">← Аналитика руководителя</a>
+                <a class="monitor-link" href="{{ url_for('main.index') }}">На главную</a>
+            </div>
+        </div>
+
+        {% if page_error %}
+            <div class="error-box">
+                <strong>Не удалось получить данные мониторинга.</strong><br>
+                {{ page_error }}
+                <p>Проверьте, что SQL-структура analytics создана и ETL запускался хотя бы один раз.</p>
+            </div>
+        {% else %}
+            <section class="monitor-grid">
+                <div class="monitor-card">
+                    <span>Последний запуск ETL</span>
+                    {% if latest_run %}
+                        <strong><span class="state {% if latest_run.status == 'success' %}state-success{% elif latest_run.status == 'failed' %}state-failed{% else %}state-other{% endif %}">{{ latest_run.status }}</span></strong>
+                    {% else %}
+                        <strong>Нет запусков</strong>
+                    {% endif %}
+                </div>
+                <div class="monitor-card">
+                    <span>Длительность последнего запуска</span>
+                    <strong>{{ latest_run.duration_seconds if latest_run and latest_run.duration_seconds is not none else "—" }} сек.</strong>
+                </div>
+                <div class="monitor-card">
+                    <span>Загружено строк за запуск</span>
+                    <strong>{{ latest_run.total_rows if latest_run else 0 }}</strong>
+                </div>
+                <div class="monitor-card">
+                    <span>Проверки качества</span>
+                    <strong>{{ quality_summary.passed }} / {{ quality_summary.passed + quality_summary.failed }}</strong>
+                    <small class="muted">Успешно / всего</small>
+                </div>
+            </section>
+
+            <section class="monitor-section">
+                <h2>Последний запуск ETL</h2>
+                {% if latest_run %}
+                    <p><strong>Номер запуска:</strong> {{ latest_run.run_id }}</p>
+                    <p><strong>Начало:</strong> {{ latest_run.started_at.strftime('%d.%m.%Y %H:%M:%S') if latest_run.started_at else '—' }}</p>
+                    <p><strong>Завершение:</strong> {{ latest_run.finished_at.strftime('%d.%m.%Y %H:%M:%S') if latest_run.finished_at else 'Не завершён' }}</p>
+                    <h3>Количество загруженных записей по таблицам</h3>
+                    <div class="loaded-list">
+                        {% for item in latest_run.loaded_items %}
+                            <div class="loaded-item"><span>{{ item.name }}</span><strong>{{ item.count }}</strong></div>
+                        {% else %}
+                            <p class="muted">Информация о загрузке отсутствует.</p>
+                        {% endfor %}
+                    </div>
+                    {% if latest_run.error_message %}
+                        <div class="error-box"><strong>Ошибка:</strong> {{ latest_run.error_message }}</div>
+                    {% endif %}
+                {% else %}
+                    <p class="muted">В журнале пока нет запусков ETL.</p>
+                {% endif %}
+            </section>
+
+            <section class="monitor-section">
+                <h2>Текущий объём аналитических данных</h2>
+                <div class="loaded-list">
+                    {% for name, count in row_counts.items() %}
+                        <div class="loaded-item"><span>{{ name }}</span><strong>{{ count }}</strong></div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="monitor-section">
+                <h2>Проверки качества данных</h2>
+                {% if quality_checks %}
+                    <table class="monitor-table">
+                        <thead><tr><th>Проверка</th><th>Статус</th><th>Время</th><th>Описание</th></tr></thead>
+                        <tbody>
+                        {% for check in quality_checks %}
+                            <tr>
+                                <td>{{ check.check_name }}</td>
+                                <td><span class="state {% if check.status == 'passed' %}state-success{% elif check.status == 'failed' %}state-failed{% else %}state-other{% endif %}">{{ check.status }}</span></td>
+                                <td>{{ check.checked_at.strftime('%d.%m.%Y %H:%M:%S') if check.checked_at else '—' }}</td>
+                                <td>{{ check.details or '—' }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="muted">Для последнего запуска проверки качества не найдены.</p>
+                {% endif %}
+            </section>
+
+            <section class="monitor-section">
+                <h2>История запусков ETL</h2>
+                {% if recent_runs %}
+                    <table class="monitor-table">
+                        <thead><tr><th>№</th><th>Начало</th><th>Завершение</th><th>Статус</th><th>Длительность</th></tr></thead>
+                        <tbody>
+                        {% for run in recent_runs %}
+                            <tr>
+                                <td>{{ run.run_id }}</td>
+                                <td>{{ run.started_at.strftime('%d.%m.%Y %H:%M:%S') if run.started_at else '—' }}</td>
+                                <td>{{ run.finished_at.strftime('%d.%m.%Y %H:%M:%S') if run.finished_at else '—' }}</td>
+                                <td><span class="state {% if run.status == 'success' %}state-success{% elif run.status == 'failed' %}state-failed{% else %}state-other{% endif %}">{{ run.status }}</span></td>
+                                <td>{{ run.duration_seconds if run.duration_seconds is not none else '—' }} сек.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="muted">История запусков пока пуста.</p>
+                {% endif %}
+            </section>
+        {% endif %}
+        <footer>ИАС сети пекарен · Мониторинг аналитического хранилища</footer>
+    </main>
+</div>
+</body>
+</html>

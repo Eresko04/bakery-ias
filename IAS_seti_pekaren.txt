@@ -1,0 +1,2251 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="model_bakery_ias_archimate31" version="3.1"><name xml:lang="ru">Информационно-аналитическая система сети пекарен</name>
+  <documentation xml:lang="ru">Согласованная модель ArchiMate 3.1. Отражает целевую архитектуру ИАС сети пяти пекарен и фактически реализуемый учебный прототип. Резервное копирование, расширенная аналитика запасов и часть интеграций обозначены как проектируемые возможности, а не как реализованные функции. Исправленная редакция: добавлены связи планово-экономического отдела и управления деятельностью сети; производственные задания и партии включены в поток данных; PostgreSQL связан с операционными данными в сценарии регистрации и технической архитектуре; схема управленческой аналитики дополнена явными связями ETL и витрин; NFR-02 связан с транзакционной обработкой, мониторингом и проектируемым восстановлением. Диаграмма Д5.1 переработана: верхняя часть оформлена как единый поток данных, звёздные схемы фактов разнесены на отдельные блоки; удалены прямые пересекающиеся связи ETL и панели с каждой факт-таблицей, связи фактов с измерениями сохранены.</documentation>
+  <elements>
+    <element identifier="e001" xsi:type="Stakeholder">
+      <name xml:lang="ru">Заинтересованные стороны</name>
+    </element>
+    <element identifier="e002" xsi:type="BusinessActor">
+      <name xml:lang="ru">Руководство сети</name>
+    </element>
+    <element identifier="e003" xsi:type="BusinessActor">
+      <name xml:lang="ru">Сотрудники пекарен</name>
+    </element>
+    <element identifier="e004" xsi:type="Assessment">
+      <name xml:lang="ru">Разрозненный и частично ручной учёт</name>
+    </element>
+    <element identifier="e005" xsi:type="Goal">
+      <name xml:lang="ru">Единое информационное пространство</name>
+    </element>
+    <element identifier="e006" xsi:type="Goal">
+      <name xml:lang="ru">Автоматизация учётных операций</name>
+    </element>
+    <element identifier="e007" xsi:type="Goal">
+      <name xml:lang="ru">Повышение прозрачности деятельности сети</name>
+    </element>
+    <element identifier="e008" xsi:type="Goal">
+      <name xml:lang="ru">Защита информации и сохранность данных</name>
+    </element>
+    <element identifier="e009" xsi:type="Outcome">
+      <name xml:lang="ru">Согласованные операционные данные</name>
+    </element>
+    <element identifier="e010" xsi:type="Outcome">
+      <name xml:lang="ru">Достоверная управленческая аналитика</name>
+    </element>
+    <element identifier="e011" xsi:type="Outcome">
+      <name xml:lang="ru">Контролируемый доступ и аудит</name>
+    </element>
+    <element identifier="e012" xsi:type="Driver">
+      <name xml:lang="ru">Необходимость оперативного управления пятью торговыми точками</name>
+    </element>
+    <element identifier="e020" xsi:type="BusinessActor">
+      <name xml:lang="ru">Производственный цех</name>
+    </element>
+    <element identifier="e021" xsi:type="BusinessActor">
+      <name xml:lang="ru">Закупки и склад</name>
+    </element>
+    <element identifier="e022" xsi:type="BusinessActor">
+      <name xml:lang="ru">Торговые точки (5)</name>
+    </element>
+    <element identifier="e023" xsi:type="BusinessActor">
+      <name xml:lang="ru">Служба качества</name>
+    </element>
+    <element identifier="e024" xsi:type="BusinessActor">
+      <name xml:lang="ru">Планово-экономический отдел</name>
+    </element>
+    <element identifier="e025" xsi:type="BusinessActor">
+      <name xml:lang="ru">ИТ-служба</name>
+    </element>
+    <element identifier="e026" xsi:type="BusinessRole">
+      <name xml:lang="ru">Руководитель</name>
+    </element>
+    <element identifier="e027" xsi:type="BusinessRole">
+      <name xml:lang="ru">Администратор</name>
+    </element>
+    <element identifier="e028" xsi:type="BusinessRole">
+      <name xml:lang="ru">Заведующий складом</name>
+    </element>
+    <element identifier="e029" xsi:type="BusinessRole">
+      <name xml:lang="ru">Технолог</name>
+    </element>
+    <element identifier="e030" xsi:type="BusinessRole">
+      <name xml:lang="ru">Продавец</name>
+    </element>
+    <element identifier="e031" xsi:type="BusinessRole">
+      <name xml:lang="ru">Контролёр качества</name>
+    </element>
+    <element identifier="e032" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Планирование производства</name>
+    </element>
+    <element identifier="e033" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Закупка и поступление сырья</name>
+    </element>
+    <element identifier="e034" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Складской учёт и движение материалов</name>
+    </element>
+    <element identifier="e035" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Подготовка рецептуры и производственного задания</name>
+    </element>
+    <element identifier="e036" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Производство продукции и учёт выпуска</name>
+    </element>
+    <element identifier="e037" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Контроль качества и регистрация брака</name>
+    </element>
+    <element identifier="e038" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Реализация продукции в торговой точке</name>
+    </element>
+    <element identifier="e039" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Регистрация списаний</name>
+    </element>
+    <element identifier="e040" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Формирование аналитической отчётности</name>
+    </element>
+    <element identifier="e041" xsi:type="BusinessProcess">
+      <name xml:lang="ru">Администрирование и аудит</name>
+    </element>
+    <element identifier="e042" xsi:type="BusinessService">
+      <name xml:lang="ru">Управление деятельностью сети</name>
+    </element>
+    <element identifier="e043" xsi:type="BusinessService">
+      <name xml:lang="ru">Управление закупками и запасами</name>
+    </element>
+    <element identifier="e044" xsi:type="BusinessService">
+      <name xml:lang="ru">Управление производством</name>
+    </element>
+    <element identifier="e045" xsi:type="BusinessService">
+      <name xml:lang="ru">Контроль качества продукции</name>
+    </element>
+    <element identifier="e046" xsi:type="BusinessService">
+      <name xml:lang="ru">Реализация продукции</name>
+    </element>
+    <element identifier="e047" xsi:type="BusinessService">
+      <name xml:lang="ru">Аналитическая и управленческая отчётность</name>
+    </element>
+    <element identifier="e048" xsi:type="BusinessService">
+      <name xml:lang="ru">Администрирование и информационная безопасность</name>
+    </element>
+    <element identifier="e049" xsi:type="BusinessObject">
+      <name xml:lang="ru">Сырьё и материалы</name>
+    </element>
+    <element identifier="e050" xsi:type="BusinessObject">
+      <name xml:lang="ru">Рецептура продукции</name>
+    </element>
+    <element identifier="e051" xsi:type="BusinessObject">
+      <name xml:lang="ru">Производственное задание</name>
+    </element>
+    <element identifier="e052" xsi:type="BusinessObject">
+      <name xml:lang="ru">Партия готовой продукции</name>
+    </element>
+    <element identifier="e053" xsi:type="BusinessObject">
+      <name xml:lang="ru">Операция продажи</name>
+    </element>
+    <element identifier="e054" xsi:type="BusinessObject">
+      <name xml:lang="ru">Результат проверки качества</name>
+    </element>
+    <element identifier="e055" xsi:type="BusinessObject">
+      <name xml:lang="ru">Списание продукции или сырья</name>
+    </element>
+    <element identifier="e060" xsi:type="Capability">
+      <name xml:lang="ru">Управление сетью пекарен</name>
+    </element>
+    <element identifier="e061" xsi:type="Capability">
+      <name xml:lang="ru">Закупки и поступление сырья</name>
+    </element>
+    <element identifier="e062" xsi:type="Capability">
+      <name xml:lang="ru">Управление запасами и партиями</name>
+    </element>
+    <element identifier="e063" xsi:type="Capability">
+      <name xml:lang="ru">Управление рецептурами</name>
+    </element>
+    <element identifier="e064" xsi:type="Capability">
+      <name xml:lang="ru">Планирование производства</name>
+    </element>
+    <element identifier="e065" xsi:type="Capability">
+      <name xml:lang="ru">Учёт выпуска и расхода сырья</name>
+    </element>
+    <element identifier="e066" xsi:type="Capability">
+      <name xml:lang="ru">Контроль качества и брака</name>
+    </element>
+    <element identifier="e067" xsi:type="Capability">
+      <name xml:lang="ru">Управление продажами</name>
+    </element>
+    <element identifier="e068" xsi:type="Capability">
+      <name xml:lang="ru">Учёт списаний</name>
+    </element>
+    <element identifier="e069" xsi:type="Capability">
+      <name xml:lang="ru">Аналитика и отчётность</name>
+    </element>
+    <element identifier="e070" xsi:type="Capability">
+      <name xml:lang="ru">Администрирование пользователей</name>
+    </element>
+    <element identifier="e071" xsi:type="Capability">
+      <name xml:lang="ru">Информационная безопасность и аудит</name>
+    </element>
+    <element identifier="e080" xsi:type="WorkPackage">
+      <name xml:lang="ru">Анализ требований</name>
+    </element>
+    <element identifier="e081" xsi:type="WorkPackage">
+      <name xml:lang="ru">Проектирование архитектуры и данных</name>
+    </element>
+    <element identifier="e082" xsi:type="WorkPackage">
+      <name xml:lang="ru">Разработка веб-приложения Flask</name>
+    </element>
+    <element identifier="e083" xsi:type="WorkPackage">
+      <name xml:lang="ru">Создание операционной БД PostgreSQL</name>
+    </element>
+    <element identifier="e084" xsi:type="WorkPackage">
+      <name xml:lang="ru">Реализация складских и производственных модулей</name>
+    </element>
+    <element identifier="e085" xsi:type="WorkPackage">
+      <name xml:lang="ru">Реализация продаж, качества и аудита</name>
+    </element>
+    <element identifier="e086" xsi:type="WorkPackage">
+      <name xml:lang="ru">Разработка ETL и аналитического хранилища</name>
+    </element>
+    <element identifier="e087" xsi:type="WorkPackage">
+      <name xml:lang="ru">Тестирование и подготовка документации</name>
+    </element>
+    <element identifier="e088" xsi:type="ImplementationEvent">
+      <name xml:lang="ru">Ввод системы в эксплуатацию</name>
+    </element>
+    <element identifier="e089" xsi:type="Deliverable">
+      <name xml:lang="ru">Документация и обучение пользователей</name>
+    </element>
+    <element identifier="e100" xsi:type="ApplicationInterface">
+      <name xml:lang="ru">Веб-интерфейс в браузере</name>
+    </element>
+    <element identifier="e101" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Веб-приложение Flask (монолит)</name>
+    </element>
+    <element identifier="e102" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль аутентификации и авторизации</name>
+    </element>
+    <element identifier="e103" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль управления справочниками</name>
+    </element>
+    <element identifier="e104" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль складского учёта и поступления сырья</name>
+    </element>
+    <element identifier="e105" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль рецептур и производства</name>
+    </element>
+    <element identifier="e106" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль контроля качества</name>
+    </element>
+    <element identifier="e107" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль продаж и списаний</name>
+    </element>
+    <element identifier="e108" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Модуль администрирования и аудита</name>
+    </element>
+    <element identifier="e109" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Аналитический модуль / панель руководителя</name>
+    </element>
+    <element identifier="e110" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">ETL-процесс Python / Pandas</name>
+    </element>
+    <element identifier="e111" xsi:type="ApplicationComponent">
+      <name xml:lang="ru">Панель мониторинга ETL и качества данных</name>
+    </element>
+    <element identifier="e112" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис аутентификации и управления доступом</name>
+    </element>
+    <element identifier="e113" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис ведения справочников</name>
+    </element>
+    <element identifier="e114" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис складского учёта и поступления сырья</name>
+    </element>
+    <element identifier="e115" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис рецептур и производственных заданий</name>
+    </element>
+    <element identifier="e116" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис контроля качества</name>
+    </element>
+    <element identifier="e117" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис регистрации продаж и списаний</name>
+    </element>
+    <element identifier="e118" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис администрирования и аудита</name>
+    </element>
+    <element identifier="e119" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис аналитической отчётности</name>
+    </element>
+    <element identifier="e120" xsi:type="ApplicationService">
+      <name xml:lang="ru">Сервис мониторинга ETL</name>
+    </element>
+    <element identifier="e121" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Проверка учётных данных и создание сессии</name>
+    </element>
+    <element identifier="e122" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Проверка полномочий по роли</name>
+    </element>
+    <element identifier="e123" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Валидация и выполнение бизнес-операции</name>
+    </element>
+    <element identifier="e124" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Извлечение, преобразование и загрузка данных</name>
+    </element>
+    <element identifier="e125" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Расчёт аналитических показателей</name>
+    </element>
+    <element identifier="e126" xsi:type="ApplicationEvent">
+      <name xml:lang="ru">Успешное завершение операции</name>
+    </element>
+    <element identifier="e127" xsi:type="ApplicationEvent">
+      <name xml:lang="ru">Ошибка проверки или транзакции</name>
+    </element>
+    <element identifier="e128" xsi:type="DataObject">
+      <name xml:lang="ru">Операционные данные PostgreSQL</name>
+    </element>
+    <element identifier="e129" xsi:type="DataObject">
+      <name xml:lang="ru">Справочные данные</name>
+    </element>
+    <element identifier="e130" xsi:type="DataObject">
+      <name xml:lang="ru">Данные поступления и движения сырья</name>
+    </element>
+    <element identifier="e131" xsi:type="DataObject">
+      <name xml:lang="ru">Рецептуры и состав ингредиентов</name>
+    </element>
+    <element identifier="e132" xsi:type="DataObject">
+      <name xml:lang="ru">Производственные задания и партии</name>
+    </element>
+    <element identifier="e133" xsi:type="DataObject">
+      <name xml:lang="ru">Результаты контроля качества</name>
+    </element>
+    <element identifier="e134" xsi:type="DataObject">
+      <name xml:lang="ru">Продажи и товарные позиции</name>
+    </element>
+    <element identifier="e135" xsi:type="DataObject">
+      <name xml:lang="ru">Остатки готовой продукции</name>
+    </element>
+    <element identifier="e136" xsi:type="DataObject">
+      <name xml:lang="ru">Списания</name>
+    </element>
+    <element identifier="e137" xsi:type="DataObject">
+      <name xml:lang="ru">Журнал действий пользователей audit_log</name>
+    </element>
+    <element identifier="e138" xsi:type="DataObject">
+      <name xml:lang="ru">Аналитические факты и измерения</name>
+    </element>
+    <element identifier="e139" xsi:type="DataObject">
+      <name xml:lang="ru">Журналы запусков ETL и результаты проверок</name>
+    </element>
+    <element identifier="e140" xsi:type="DataObject">
+      <name xml:lang="ru">Отчёты и KPI</name>
+    </element>
+    <element identifier="e150" xsi:type="Device">
+      <name xml:lang="ru">Рабочие места сотрудников торговых точек и офиса</name>
+    </element>
+    <element identifier="e151" xsi:type="SystemSoftware">
+      <name xml:lang="ru">Веб-браузер</name>
+    </element>
+    <element identifier="e152" xsi:type="Node">
+      <name xml:lang="ru">Сервер приложения</name>
+    </element>
+    <element identifier="e153" xsi:type="SystemSoftware">
+      <name xml:lang="ru">Операционная система сервера</name>
+    </element>
+    <element identifier="e154" xsi:type="SystemSoftware">
+      <name xml:lang="ru">Python runtime</name>
+    </element>
+    <element identifier="e155" xsi:type="SystemSoftware">
+      <name xml:lang="ru">Flask</name>
+    </element>
+    <element identifier="e156" xsi:type="SystemSoftware">
+      <name xml:lang="ru">SQLAlchemy ORM</name>
+    </element>
+    <element identifier="e157" xsi:type="Node">
+      <name xml:lang="ru">Сервер базы данных (логический узел)</name>
+    </element>
+    <element identifier="e158" xsi:type="SystemSoftware">
+      <name xml:lang="ru">PostgreSQL</name>
+    </element>
+    <element identifier="e159" xsi:type="Artifact">
+      <name xml:lang="ru">Flask-приложение</name>
+    </element>
+    <element identifier="e160" xsi:type="Artifact">
+      <name xml:lang="ru">Операционная схема PostgreSQL</name>
+    </element>
+    <element identifier="e161" xsi:type="Artifact">
+      <name xml:lang="ru">Аналитическая схема analytics</name>
+    </element>
+    <element identifier="e162" xsi:type="SystemSoftware">
+      <name xml:lang="ru">Pandas</name>
+    </element>
+    <element identifier="e163" xsi:type="Artifact">
+      <name xml:lang="ru">ETL-скрипты Python</name>
+    </element>
+    <element identifier="e164" xsi:type="SystemSoftware">
+      <name xml:lang="ru">HTML / CSS</name>
+    </element>
+    <element identifier="e165" xsi:type="Node">
+      <name xml:lang="ru">Среда выполнения ETL (может размещаться на сервере приложения)</name>
+    </element>
+    <element identifier="e166" xsi:type="SystemSoftware">
+      <name xml:lang="ru">Планировщик пакетного запуска ETL</name>
+    </element>
+    <element identifier="f01" xsi:type="Requirement">
+      <name xml:lang="ru">FR-01. Регистрация и управление учётными записями</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f02" xsi:type="Requirement">
+      <name xml:lang="ru">FR-02. Аутентификация и разграничение прав доступа</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f03" xsi:type="Requirement">
+      <name xml:lang="ru">FR-03. Ведение справочников сырья, продукции и торговых точек</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f04" xsi:type="Requirement">
+      <name xml:lang="ru">FR-04. Создание и редактирование технологических рецептур</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f05" xsi:type="Requirement">
+      <name xml:lang="ru">FR-05. Регистрация поступления сырья</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f06" xsi:type="Requirement">
+      <name xml:lang="ru">FR-06. Контроль остатков и движения материалов</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f07" xsi:type="Requirement">
+      <name xml:lang="ru">FR-07. Учёт партий сырья и сроков годности</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f08" xsi:type="Requirement">
+      <name xml:lang="ru">FR-08. Создание производственных заданий</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f09" xsi:type="Requirement">
+      <name xml:lang="ru">FR-09. Учёт выпуска и расхода сырья</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f10" xsi:type="Requirement">
+      <name xml:lang="ru">FR-10. Регистрация результатов проверок и брака</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f11" xsi:type="Requirement">
+      <name xml:lang="ru">FR-11. Регистрация операций реализации</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f12" xsi:type="Requirement">
+      <name xml:lang="ru">FR-12. Учёт продаж по торговым точкам</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f13" xsi:type="Requirement">
+      <name xml:lang="ru">FR-13. Регистрация причин и объёмов списаний</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f14" xsi:type="Requirement">
+      <name xml:lang="ru">FR-14. Формирование отчётов о продажах и производстве</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f15" xsi:type="Requirement">
+      <name xml:lang="ru">FR-15. Сравнение показателей торговых точек</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f16" xsi:type="Requirement">
+      <name xml:lang="ru">FR-16. Анализ запасов и производственных потерь</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f17" xsi:type="Requirement">
+      <name xml:lang="ru">FR-17. Регистрация действий пользователей</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="f18" xsi:type="Requirement">
+      <name xml:lang="ru">FR-18. Организация резервного копирования данных</name>
+      <documentation xml:lang="ru">Функциональное требование курсовой работы; наличие требования не означает, что функция полностью реализована в текущем прототипе.</documentation>
+    </element>
+    <element identifier="n01" xsi:type="Requirement">
+      <name xml:lang="ru">NFR-01. Производительность при типовой нагрузке</name>
+    </element>
+    <element identifier="n02" xsi:type="Requirement">
+      <name xml:lang="ru">NFR-02. Надёжность и восстановление после сбоев</name>
+    </element>
+    <element identifier="n03" xsi:type="Requirement">
+      <name xml:lang="ru">NFR-03. Целостность и согласованность данных</name>
+    </element>
+    <element identifier="n04" xsi:type="Requirement">
+      <name xml:lang="ru">NFR-04. Конфиденциальность и разграничение доступа</name>
+    </element>
+    <element identifier="n05" xsi:type="Requirement">
+      <name xml:lang="ru">NFR-05. Удобство использования веб-интерфейса</name>
+    </element>
+    <element identifier="n06" xsi:type="Requirement">
+      <name xml:lang="ru">NFR-06. Сопровождаемость и расширяемость</name>
+    </element>
+    <element identifier="e180" xsi:type="Assessment">
+      <name xml:lang="ru">S — подмена личности (Spoofing)</name>
+    </element>
+    <element identifier="e181" xsi:type="Assessment">
+      <name xml:lang="ru">T — несанкционированное изменение данных (Tampering)</name>
+    </element>
+    <element identifier="e182" xsi:type="Assessment">
+      <name xml:lang="ru">R — отказ от совершённых действий (Repudiation)</name>
+    </element>
+    <element identifier="e183" xsi:type="Assessment">
+      <name xml:lang="ru">I — раскрытие информации (Information Disclosure)</name>
+    </element>
+    <element identifier="e184" xsi:type="Assessment">
+      <name xml:lang="ru">D — отказ в обслуживании (Denial of Service)</name>
+    </element>
+    <element identifier="e185" xsi:type="Assessment">
+      <name xml:lang="ru">E — повышение привилегий (Elevation of Privilege)</name>
+    </element>
+    <element identifier="e186" xsi:type="Requirement">
+      <name xml:lang="ru">Требование: аутентификация и защита сессий</name>
+    </element>
+    <element identifier="e187" xsi:type="Requirement">
+      <name xml:lang="ru">Требование: серверная проверка ролей</name>
+    </element>
+    <element identifier="e188" xsi:type="Requirement">
+      <name xml:lang="ru">Требование: валидация, ограничения БД и транзакции</name>
+    </element>
+    <element identifier="e189" xsi:type="Requirement">
+      <name xml:lang="ru">Требование: аудит значимых операций</name>
+    </element>
+    <element identifier="e190" xsi:type="Requirement">
+      <name xml:lang="ru">Требование: защита конфигурации и секретов</name>
+    </element>
+    <element identifier="e191" xsi:type="Requirement">
+      <name xml:lang="ru">Требование: мониторинг доступности и восстановление</name>
+    </element>
+    <element identifier="e192" xsi:type="WorkPackage">
+      <name xml:lang="ru">Резервное копирование и восстановление (проектируемая функция)</name>
+    </element>
+    <element identifier="e193" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Хеширование паролей и управление сессиями</name>
+    </element>
+    <element identifier="e194" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Ролевой контроль доступа (RBAC)</name>
+    </element>
+    <element identifier="e195" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Валидация и транзакционная обработка</name>
+    </element>
+    <element identifier="e196" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Регистрация событий аудита</name>
+    </element>
+    <element identifier="e197" xsi:type="ApplicationFunction">
+      <name xml:lang="ru">Мониторинг и ограничение нагрузки</name>
+    </element>
+    <element identifier="d01" xsi:type="DataObject">
+      <name xml:lang="ru">dim_date — календарная дата</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="d02" xsi:type="DataObject">
+      <name xml:lang="ru">dim_outlet — торговая точка</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="d03" xsi:type="DataObject">
+      <name xml:lang="ru">dim_product — готовая продукция</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="d04" xsi:type="DataObject">
+      <name xml:lang="ru">dim_user — пользователь</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="d05" xsi:type="DataObject">
+      <name xml:lang="ru">dim_material — вид сырья</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="x01" xsi:type="DataObject">
+      <name xml:lang="ru">fact_sales — товарная позиция продажи</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="x02" xsi:type="DataObject">
+      <name xml:lang="ru">fact_production — производственная партия</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="x03" xsi:type="DataObject">
+      <name xml:lang="ru">fact_quality — проверка качества</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="x04" xsi:type="DataObject">
+      <name xml:lang="ru">fact_material_movement — движение сырья</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="x05" xsi:type="DataObject">
+      <name xml:lang="ru">fact_writeoff — списание</name>
+      <documentation xml:lang="ru">Аналитическая схема analytics; гранулярность соответствует приложению Г курсовой.</documentation>
+    </element>
+    <element identifier="a01" xsi:type="Principle">
+      <name xml:lang="ru">ADR-01. Модульный монолит Flask</name>
+    </element>
+    <element identifier="a02" xsi:type="Principle">
+      <name xml:lang="ru">ADR-02. Python как основной язык</name>
+    </element>
+    <element identifier="a03" xsi:type="Principle">
+      <name xml:lang="ru">ADR-03. PostgreSQL для реляционного хранения</name>
+    </element>
+    <element identifier="a04" xsi:type="Principle">
+      <name xml:lang="ru">ADR-04. Единая операционная схема OLTP</name>
+    </element>
+    <element identifier="a05" xsi:type="Principle">
+      <name xml:lang="ru">ADR-05. Отдельная звёздная схема analytics</name>
+    </element>
+    <element identifier="a06" xsi:type="Principle">
+      <name xml:lang="ru">ADR-06. Пакетный ETL на Python / Pandas</name>
+    </element>
+    <element identifier="a07" xsi:type="Principle">
+      <name xml:lang="ru">ADR-07. Ролевое разграничение доступа</name>
+    </element>
+    <element identifier="a08" xsi:type="Principle">
+      <name xml:lang="ru">ADR-08. ORM SQLAlchemy и транзакции</name>
+    </element>
+    <element identifier="o01" xsi:type="Outcome">
+      <name xml:lang="ru">Упрощённое развёртывание и сопровождение</name>
+    </element>
+    <element identifier="o02" xsi:type="Outcome">
+      <name xml:lang="ru">Согласованность операционных данных</name>
+    </element>
+    <element identifier="o03" xsi:type="Outcome">
+      <name xml:lang="ru">Изоляция аналитической нагрузки от OLTP</name>
+    </element>
+    <element identifier="o04" xsi:type="Outcome">
+      <name xml:lang="ru">Контролируемый доступ и прослеживаемость действий</name>
+    </element>
+    <element identifier="v01" xsi:type="Stakeholder">
+      <name xml:lang="ru">Потребность бизнеса: прозрачность учёта производства, запасов и продаж</name>
+    </element>
+    <element identifier="v02" xsi:type="Value">
+      <name xml:lang="ru">Управленческий показатель: выпуск и расход сырья</name>
+    </element>
+    <element identifier="v03" xsi:type="WorkPackage">
+      <name xml:lang="ru">Тестовый сценарий: завершение производственного задания</name>
+    </element>
+    <element identifier="v04" xsi:type="Outcome">
+      <name xml:lang="ru">Критерий приёмки: выпуск, расход и остатки согласованы</name>
+    </element>
+    <element identifier="tbl01" xsi:type="DataObject">
+      <name xml:lang="ru">outlets — торговые точки</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl02" xsi:type="DataObject">
+      <name xml:lang="ru">roles — роли пользователей</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl03" xsi:type="DataObject">
+      <name xml:lang="ru">users — учётные записи</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl04" xsi:type="DataObject">
+      <name xml:lang="ru">suppliers — поставщики</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl05" xsi:type="DataObject">
+      <name xml:lang="ru">raw_materials — сырьё</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl06" xsi:type="DataObject">
+      <name xml:lang="ru">products — готовая продукция</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl07" xsi:type="DataObject">
+      <name xml:lang="ru">recipes — технологические рецептуры</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl08" xsi:type="DataObject">
+      <name xml:lang="ru">recipe_ingredients — состав рецептур</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl09" xsi:type="DataObject">
+      <name xml:lang="ru">material_batches — партии сырья</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl10" xsi:type="DataObject">
+      <name xml:lang="ru">material_movements — движения сырья</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl11" xsi:type="DataObject">
+      <name xml:lang="ru">production_orders — производственные задания</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl12" xsi:type="DataObject">
+      <name xml:lang="ru">production_order_items — позиции заданий</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl13" xsi:type="DataObject">
+      <name xml:lang="ru">production_batches — партии выпуска</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl14" xsi:type="DataObject">
+      <name xml:lang="ru">quality_checks — проверки качества</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl15" xsi:type="DataObject">
+      <name xml:lang="ru">product_stock — остатки готовой продукции</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl16" xsi:type="DataObject">
+      <name xml:lang="ru">sales — операции продаж</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl17" xsi:type="DataObject">
+      <name xml:lang="ru">sale_items — позиции продаж</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl18" xsi:type="DataObject">
+      <name xml:lang="ru">write_offs — списания</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+    <element identifier="tbl19" xsi:type="DataObject">
+      <name xml:lang="ru">audit_log — журнал действий</name>
+      <documentation xml:lang="ru">Операционная таблица PostgreSQL, перечисленная в таблице 13 курсовой работы.</documentation>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="r0001" source="e001" target="e002" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0002" source="e001" target="e003" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0003" source="e012" target="e005" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0004" source="e004" target="e005" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0005" source="e002" target="e007" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0006" source="e003" target="e006" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0007" source="e005" target="e009" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0008" source="e006" target="e009" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0009" source="e007" target="e010" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0010" source="e008" target="e011" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0011" source="e002" target="e026" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0012" source="e025" target="e027" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0013" source="e021" target="e028" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0014" source="e020" target="e029" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0015" source="e022" target="e030" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0016" source="e023" target="e031" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0017" source="e026" target="e032" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0018" source="e028" target="e033" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0019" source="e028" target="e034" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0020" source="e029" target="e035" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0021" source="e029" target="e036" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0022" source="e031" target="e037" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0023" source="e030" target="e038" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0024" source="e028" target="e039" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0025" source="e026" target="e040" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0026" source="e027" target="e041" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0027" source="e032" target="e044" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0028" source="e033" target="e043" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0029" source="e034" target="e043" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0030" source="e035" target="e044" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0031" source="e036" target="e044" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0032" source="e037" target="e045" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0033" source="e038" target="e046" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0034" source="e039" target="e046" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0035" source="e040" target="e047" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0036" source="e041" target="e048" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0037" source="e033" target="e049" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0038" source="e035" target="e050" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0039" source="e036" target="e051" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0040" source="e036" target="e052" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0041" source="e038" target="e053" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0042" source="e037" target="e054" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0043" source="e039" target="e055" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0044" source="e060" target="e061" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0045" source="e060" target="e062" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0046" source="e060" target="e063" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0047" source="e060" target="e064" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0048" source="e060" target="e065" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0049" source="e060" target="e066" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0050" source="e060" target="e067" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0051" source="e060" target="e068" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0052" source="e060" target="e069" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0053" source="e060" target="e070" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0054" source="e060" target="e071" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0055" source="e080" target="e081" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0056" source="e081" target="e082" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0057" source="e081" target="e083" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0058" source="e082" target="e084" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0059" source="e083" target="e084" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0060" source="e084" target="e085" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0061" source="e085" target="e086" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0062" source="e086" target="e087" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0063" source="e087" target="e088" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0064" source="e087" target="e089" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0065" source="e101" target="e100" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0066" source="e101" target="e128" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0067" source="e128" target="e110" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0068" source="e109" target="e134" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0069" source="e110" target="e124" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0070" source="e110" target="e138" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0071" source="e109" target="e138" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0072" source="e109" target="e140" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0073" source="e125" target="e109" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0074" source="e111" target="e139" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0075" source="e111" target="e138" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0076" source="e101" target="e129" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0077" source="e104" target="e130" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0078" source="e105" target="e131" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0079" source="e106" target="e133" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0080" source="e107" target="e134" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0081" source="e107" target="e135" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0082" source="e107" target="e136" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0083" source="e108" target="e137" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0084" source="e180" target="e186" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0085" source="e181" target="e188" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0086" source="e182" target="e189" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0087" source="e183" target="e190" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0088" source="e184" target="e191" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0089" source="e185" target="e187" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0090" source="e186" target="e193" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0091" source="e187" target="e194" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0092" source="e188" target="e195" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0093" source="e189" target="e196" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0094" source="e191" target="e197" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0095" source="e191" target="e192" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0096" source="e029" target="e100" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0097" source="e101" target="e121" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0098" source="e121" target="e122" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0099" source="e122" target="e123" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0100" source="e156" target="e123" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0101" source="e156" target="e128" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0102" source="e156" target="e132" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0103" source="e123" target="e126" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0104" source="e123" target="e127" xsi:type="Triggering">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0105" source="e101" target="e102" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0106" source="e101" target="e103" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0107" source="e101" target="e104" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0108" source="e101" target="e105" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0109" source="e101" target="e106" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0110" source="e101" target="e107" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0111" source="e101" target="e108" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0112" source="e101" target="e109" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0113" source="e102" target="e112" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0114" source="e103" target="e113" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0115" source="e104" target="e114" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0116" source="e105" target="e115" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0117" source="e106" target="e116" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0118" source="e107" target="e117" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0119" source="e108" target="e118" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0120" source="e109" target="e119" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0121" source="e110" target="e120" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0122" source="e112" target="e027" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0123" source="e119" target="e026" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0124" source="e118" target="e026" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0125" source="e114" target="e028" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0126" source="e113" target="e028" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0127" source="e115" target="e029" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0128" source="e114" target="e029" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0129" source="e117" target="e030" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0130" source="e116" target="e031" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0131" source="e118" target="e027" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0132" source="e120" target="e026" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0133" source="e155" target="e101" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0134" source="e154" target="e101" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0135" source="e156" target="e101" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0136" source="e164" target="e101" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0137" source="e154" target="e110" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0138" source="e162" target="e110" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0139" source="e109" target="e158" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0140" source="e111" target="e158" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0141" source="e159" target="e101" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0142" source="e163" target="e110" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0143" source="e158" target="e160" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0144" source="e158" target="e161" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0145" source="e150" target="e151" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0146" source="e151" target="e152" xsi:type="Flow">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0147" source="e152" target="e153" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0148" source="e152" target="e154" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0149" source="e152" target="e155" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0150" source="e152" target="e156" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0151" source="e159" target="e152" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0152" source="e157" target="e158" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0153" source="e165" target="e154" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0154" source="e165" target="e162" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0155" source="e163" target="e165" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0156" source="e165" target="e166" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0157" source="e163" target="e160" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0158" source="e163" target="e161" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0159" source="e102" target="f01" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0160" source="e102" target="f02" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0161" source="e103" target="f03" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0162" source="e105" target="f04" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0163" source="e104" target="f05" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0164" source="e104" target="f06" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0165" source="e104" target="f07" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0166" source="e105" target="f08" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0167" source="e105" target="f09" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0168" source="e106" target="f10" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0169" source="e107" target="f11" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0170" source="e107" target="f12" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0171" source="e107" target="f13" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0172" source="e109" target="f14" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0173" source="e109" target="f15" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0174" source="e109" target="f16" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0175" source="e108" target="f17" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0176" source="e192" target="f18" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0177" source="e103" target="tbl01" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0178" source="e102" target="tbl02" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0179" source="e102" target="tbl03" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0180" source="e104" target="tbl04" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0181" source="e104" target="tbl05" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0182" source="e103" target="tbl06" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0183" source="e105" target="tbl07" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0184" source="e105" target="tbl08" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0185" source="e104" target="tbl09" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0186" source="e104" target="tbl10" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0187" source="e105" target="tbl11" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0188" source="e105" target="tbl12" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0189" source="e105" target="tbl13" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0190" source="e106" target="tbl14" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0191" source="e107" target="tbl15" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0192" source="e107" target="tbl16" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0193" source="e107" target="tbl17" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0194" source="e107" target="tbl18" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0195" source="e108" target="tbl19" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0196" source="a01" target="o01" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0197" source="a02" target="o01" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0198" source="a03" target="o02" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0199" source="a04" target="o02" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0200" source="a05" target="o03" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0201" source="a06" target="o03" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0202" source="a07" target="o04" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0203" source="a08" target="o02" xsi:type="Influence">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0204" source="a01" target="e101" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0205" source="a03" target="e158" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0206" source="a04" target="e160" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0207" source="a05" target="e161" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0208" source="a06" target="e110" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0209" source="a07" target="e194" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0210" source="a08" target="e156" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0211" source="e110" target="x01" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0212" source="e109" target="x01" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0213" source="x01" target="d01" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0214" source="x01" target="d02" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0215" source="x01" target="d03" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0216" source="x01" target="d04" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0217" source="e110" target="x02" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0218" source="e109" target="x02" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0219" source="x02" target="d01" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0220" source="x02" target="d02" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0221" source="x02" target="d03" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0222" source="x02" target="d05" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0223" source="e110" target="x03" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0224" source="e109" target="x03" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0225" source="x03" target="d01" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0226" source="x03" target="d02" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0227" source="x03" target="d03" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0228" source="x03" target="d04" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0229" source="e110" target="x04" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0230" source="e109" target="x04" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0231" source="x04" target="d01" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0232" source="x04" target="d02" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0233" source="x04" target="d05" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0234" source="e110" target="x05" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0235" source="e109" target="x05" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0236" source="x05" target="d01" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0237" source="x05" target="d02" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0238" source="x05" target="d03" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0239" source="x05" target="d05" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0240" source="e101" target="e123" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0241" source="e101" target="e156" xsi:type="Composition">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0242" source="e156" target="e158" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0243" source="e110" target="e158" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0244" source="e110" target="e162" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0245" source="e110" target="e163" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0246" source="e110" target="e161" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0247" source="e193" target="f02" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0248" source="e194" target="f02" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0249" source="e195" target="n03" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0250" source="e194" target="n04" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0251" source="e196" target="f17" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0252" source="e197" target="n01" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0253" source="e100" target="n05" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0254" source="e101" target="n06" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0255" source="e193" target="e158" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0256" source="e195" target="e158" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0257" source="e196" target="e137" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0258" source="e192" target="e158" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0259" source="v01" target="e036" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0260" source="e036" target="f09" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0261" source="e105" target="e132" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0262" source="e110" target="e132" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0263" source="x02" target="v02" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0264" source="e105" target="v03" xsi:type="Association">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0265" source="v03" target="v04" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0266" source="e024" target="e042" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0267" source="e026" target="e042" xsi:type="Assignment">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0268" source="e042" target="e047" xsi:type="Serving">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0269" source="e105" target="e132" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0270" source="e101" target="e132" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0271" source="e132" target="e110" xsi:type="Flow">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0272" source="e156" target="e158" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0273" source="e158" target="e128" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0274" source="e128" target="e132" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0275" source="e158" target="e128" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0276" source="e156" target="e128" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0277" source="e110" target="e128" xsi:type="Access">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0278" source="e195" target="n02" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0279" source="e192" target="n02" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+    <relationship identifier="r0280" source="e197" target="n02" xsi:type="Realization">
+      <name xml:lang="ru" />
+    </relationship>
+  <relationship identifier="r9001" source="e138" target="x01" xsi:type="Access" /><relationship identifier="r9002" source="e138" target="x02" xsi:type="Access" /><relationship identifier="r9003" source="e138" target="x03" xsi:type="Access" /><relationship identifier="r9004" source="e138" target="x04" xsi:type="Access" /><relationship identifier="r9005" source="e138" target="x05" xsi:type="Access" /></relationships>
+  <views>
+    <diagrams>
+      <view identifier="view_01" xsi:type="Diagram">
+        <name xml:lang="ru">Д1.1 Мотивационная модель</name>
+        <documentation xml:lang="ru">Заинтересованные стороны, драйверы, проблемы, цели и ожидаемые результаты ИАС.</documentation>
+        <node identifier="n_01_001" elementRef="e001" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_002" elementRef="e002" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_003" elementRef="e003" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_004" elementRef="e012" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_005" elementRef="e004" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_006" elementRef="e005" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_007" elementRef="e006" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_008" elementRef="e007" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_009" elementRef="e008" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_010" elementRef="e009" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_011" elementRef="e010" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_01_012" elementRef="e011" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_01_001" relationshipRef="r0001" source="n_01_001" target="n_01_002" xsi:type="Relationship" />
+        <connection identifier="c_01_002" relationshipRef="r0002" source="n_01_001" target="n_01_003" xsi:type="Relationship" />
+        <connection identifier="c_01_003" relationshipRef="r0003" source="n_01_004" target="n_01_006" xsi:type="Relationship" />
+        <connection identifier="c_01_004" relationshipRef="r0004" source="n_01_005" target="n_01_006" xsi:type="Relationship" />
+        <connection identifier="c_01_005" relationshipRef="r0005" source="n_01_002" target="n_01_008" xsi:type="Relationship" />
+        <connection identifier="c_01_006" relationshipRef="r0006" source="n_01_003" target="n_01_007" xsi:type="Relationship" />
+        <connection identifier="c_01_007" relationshipRef="r0007" source="n_01_006" target="n_01_010" xsi:type="Relationship" />
+        <connection identifier="c_01_008" relationshipRef="r0008" source="n_01_007" target="n_01_010" xsi:type="Relationship" />
+        <connection identifier="c_01_009" relationshipRef="r0009" source="n_01_008" target="n_01_011" xsi:type="Relationship" />
+        <connection identifier="c_01_010" relationshipRef="r0010" source="n_01_009" target="n_01_012" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_02" xsi:type="Diagram">
+        <name xml:lang="ru">Д1.2 Бизнес-сервисы и подразделения</name>
+        <documentation xml:lang="ru">Организационные исполнители, бизнес-роли, сквозные процессы и предоставляемые сервисы.</documentation>
+        <node identifier="n_02_001" elementRef="e002" x="575" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_002" elementRef="e020" x="1115" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_003" elementRef="e021" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_004" elementRef="e022" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_005" elementRef="e023" x="1115" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_006" elementRef="e024" x="305" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_007" elementRef="e025" x="35" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_008" elementRef="e026" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_009" elementRef="e027" x="305" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_010" elementRef="e028" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_011" elementRef="e029" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_012" elementRef="e030" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_013" elementRef="e031" x="1115" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_014" elementRef="e032" x="845" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_015" elementRef="e033" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_016" elementRef="e034" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_017" elementRef="e035" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_018" elementRef="e036" x="1115" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_019" elementRef="e037" x="845" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_020" elementRef="e038" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_021" elementRef="e039" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_022" elementRef="e040" x="305" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_023" elementRef="e041" x="35" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_024" elementRef="e042" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_025" elementRef="e043" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_026" elementRef="e044" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_027" elementRef="e045" x="1115" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_028" elementRef="e046" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_029" elementRef="e047" x="575" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_030" elementRef="e048" x="35" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_031" elementRef="e049" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_032" elementRef="e050" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_033" elementRef="e051" x="1115" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_034" elementRef="e052" x="1115" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_035" elementRef="e053" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_036" elementRef="e054" x="845" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_02_037" elementRef="e055" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_02_001" relationshipRef="r0011" source="n_02_001" target="n_02_008" xsi:type="Relationship" />
+        <connection identifier="c_02_002" relationshipRef="r0012" source="n_02_007" target="n_02_009" xsi:type="Relationship" />
+        <connection identifier="c_02_003" relationshipRef="r0013" source="n_02_003" target="n_02_010" xsi:type="Relationship" />
+        <connection identifier="c_02_004" relationshipRef="r0014" source="n_02_002" target="n_02_011" xsi:type="Relationship" />
+        <connection identifier="c_02_005" relationshipRef="r0015" source="n_02_004" target="n_02_012" xsi:type="Relationship" />
+        <connection identifier="c_02_006" relationshipRef="r0016" source="n_02_005" target="n_02_013" xsi:type="Relationship" />
+        <connection identifier="c_02_007" relationshipRef="r0017" source="n_02_008" target="n_02_014" xsi:type="Relationship" />
+        <connection identifier="c_02_008" relationshipRef="r0018" source="n_02_010" target="n_02_015" xsi:type="Relationship" />
+        <connection identifier="c_02_009" relationshipRef="r0019" source="n_02_010" target="n_02_016" xsi:type="Relationship" />
+        <connection identifier="c_02_010" relationshipRef="r0020" source="n_02_011" target="n_02_017" xsi:type="Relationship" />
+        <connection identifier="c_02_011" relationshipRef="r0021" source="n_02_011" target="n_02_018" xsi:type="Relationship" />
+        <connection identifier="c_02_012" relationshipRef="r0022" source="n_02_013" target="n_02_019" xsi:type="Relationship" />
+        <connection identifier="c_02_013" relationshipRef="r0023" source="n_02_012" target="n_02_020" xsi:type="Relationship" />
+        <connection identifier="c_02_014" relationshipRef="r0024" source="n_02_010" target="n_02_021" xsi:type="Relationship" />
+        <connection identifier="c_02_015" relationshipRef="r0025" source="n_02_008" target="n_02_022" xsi:type="Relationship" />
+        <connection identifier="c_02_016" relationshipRef="r0026" source="n_02_009" target="n_02_023" xsi:type="Relationship" />
+        <connection identifier="c_02_017" relationshipRef="r0027" source="n_02_014" target="n_02_026" xsi:type="Relationship" />
+        <connection identifier="c_02_018" relationshipRef="r0028" source="n_02_015" target="n_02_025" xsi:type="Relationship" />
+        <connection identifier="c_02_019" relationshipRef="r0029" source="n_02_016" target="n_02_025" xsi:type="Relationship" />
+        <connection identifier="c_02_020" relationshipRef="r0030" source="n_02_017" target="n_02_026" xsi:type="Relationship" />
+        <connection identifier="c_02_021" relationshipRef="r0031" source="n_02_018" target="n_02_026" xsi:type="Relationship" />
+        <connection identifier="c_02_022" relationshipRef="r0032" source="n_02_019" target="n_02_027" xsi:type="Relationship" />
+        <connection identifier="c_02_023" relationshipRef="r0033" source="n_02_020" target="n_02_028" xsi:type="Relationship" />
+        <connection identifier="c_02_024" relationshipRef="r0034" source="n_02_021" target="n_02_028" xsi:type="Relationship" />
+        <connection identifier="c_02_025" relationshipRef="r0035" source="n_02_022" target="n_02_029" xsi:type="Relationship" />
+        <connection identifier="c_02_026" relationshipRef="r0036" source="n_02_023" target="n_02_030" xsi:type="Relationship" />
+        <connection identifier="c_02_027" relationshipRef="r0037" source="n_02_015" target="n_02_031" xsi:type="Relationship" />
+        <connection identifier="c_02_028" relationshipRef="r0038" source="n_02_017" target="n_02_032" xsi:type="Relationship" />
+        <connection identifier="c_02_029" relationshipRef="r0039" source="n_02_018" target="n_02_033" xsi:type="Relationship" />
+        <connection identifier="c_02_030" relationshipRef="r0040" source="n_02_018" target="n_02_034" xsi:type="Relationship" />
+        <connection identifier="c_02_031" relationshipRef="r0041" source="n_02_020" target="n_02_035" xsi:type="Relationship" />
+        <connection identifier="c_02_032" relationshipRef="r0042" source="n_02_019" target="n_02_036" xsi:type="Relationship" />
+        <connection identifier="c_02_033" relationshipRef="r0043" source="n_02_021" target="n_02_037" xsi:type="Relationship" />
+        <connection identifier="c_patch_0039" relationshipRef="r0266" source="n_02_006" target="n_02_024" xsi:type="Relationship" />
+        <connection identifier="c_patch_0040" relationshipRef="r0267" source="n_02_008" target="n_02_024" xsi:type="Relationship" />
+        <connection identifier="c_patch_0041" relationshipRef="r0268" source="n_02_024" target="n_02_029" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_03" xsi:type="Diagram">
+        <name xml:lang="ru">Д1.3 Карта функциональных возможностей</name>
+        <documentation xml:lang="ru">Иерархия возможностей сети пекарен; capability не трактуется как уже полностью реализованная функция.</documentation>
+        <node identifier="n_03_001" elementRef="e060" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_002" elementRef="e061" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_003" elementRef="e062" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_004" elementRef="e063" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_005" elementRef="e064" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_006" elementRef="e065" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_007" elementRef="e066" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_008" elementRef="e067" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_009" elementRef="e068" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_010" elementRef="e069" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_011" elementRef="e070" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_03_012" elementRef="e071" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_03_001" relationshipRef="r0044" source="n_03_001" target="n_03_002" xsi:type="Relationship" />
+        <connection identifier="c_03_002" relationshipRef="r0045" source="n_03_001" target="n_03_003" xsi:type="Relationship" />
+        <connection identifier="c_03_003" relationshipRef="r0046" source="n_03_001" target="n_03_004" xsi:type="Relationship" />
+        <connection identifier="c_03_004" relationshipRef="r0047" source="n_03_001" target="n_03_005" xsi:type="Relationship" />
+        <connection identifier="c_03_005" relationshipRef="r0048" source="n_03_001" target="n_03_006" xsi:type="Relationship" />
+        <connection identifier="c_03_006" relationshipRef="r0049" source="n_03_001" target="n_03_007" xsi:type="Relationship" />
+        <connection identifier="c_03_007" relationshipRef="r0050" source="n_03_001" target="n_03_008" xsi:type="Relationship" />
+        <connection identifier="c_03_008" relationshipRef="r0051" source="n_03_001" target="n_03_009" xsi:type="Relationship" />
+        <connection identifier="c_03_009" relationshipRef="r0052" source="n_03_001" target="n_03_010" xsi:type="Relationship" />
+        <connection identifier="c_03_010" relationshipRef="r0053" source="n_03_001" target="n_03_011" xsi:type="Relationship" />
+        <connection identifier="c_03_011" relationshipRef="r0054" source="n_03_001" target="n_03_012" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_04" xsi:type="Diagram">
+        <name xml:lang="ru">Д1.4 План внедрения ИАС</name>
+        <documentation xml:lang="ru">План работ и контрольная точка ввода в эксплуатацию.</documentation>
+        <node identifier="n_04_001" elementRef="e080" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_002" elementRef="e081" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_003" elementRef="e082" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_004" elementRef="e083" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_005" elementRef="e084" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_006" elementRef="e085" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_007" elementRef="e086" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_008" elementRef="e087" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_009" elementRef="e088" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_04_010" elementRef="e089" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_04_001" relationshipRef="r0055" source="n_04_001" target="n_04_002" xsi:type="Relationship" />
+        <connection identifier="c_04_002" relationshipRef="r0056" source="n_04_002" target="n_04_003" xsi:type="Relationship" />
+        <connection identifier="c_04_003" relationshipRef="r0057" source="n_04_002" target="n_04_004" xsi:type="Relationship" />
+        <connection identifier="c_04_004" relationshipRef="r0058" source="n_04_003" target="n_04_005" xsi:type="Relationship" />
+        <connection identifier="c_04_005" relationshipRef="r0059" source="n_04_004" target="n_04_005" xsi:type="Relationship" />
+        <connection identifier="c_04_006" relationshipRef="r0060" source="n_04_005" target="n_04_006" xsi:type="Relationship" />
+        <connection identifier="c_04_007" relationshipRef="r0061" source="n_04_006" target="n_04_007" xsi:type="Relationship" />
+        <connection identifier="c_04_008" relationshipRef="r0062" source="n_04_007" target="n_04_008" xsi:type="Relationship" />
+        <connection identifier="c_04_009" relationshipRef="r0063" source="n_04_008" target="n_04_009" xsi:type="Relationship" />
+        <connection identifier="c_04_010" relationshipRef="r0064" source="n_04_008" target="n_04_010" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_05" xsi:type="Diagram">
+        <name xml:lang="ru">Д2.1 Потоки данных</name>
+        <documentation xml:lang="ru">Разделены приложение, хранилища данных, ETL и два потребителя аналитики. Стрелки Access направлены от компонента к данным.</documentation>
+        <node identifier="n_05_001" elementRef="e100" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_002" elementRef="e101" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_003" elementRef="e104" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_004" elementRef="e105" x="845" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_005" elementRef="e106" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_006" elementRef="e107" x="35" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_007" elementRef="e108" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_008" elementRef="e128" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_009" elementRef="e129" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_010" elementRef="e130" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_011" elementRef="e131" x="845" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_012" elementRef="e132" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_013" elementRef="e133" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_014" elementRef="e134" x="305" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_015" elementRef="e135" x="575" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_016" elementRef="e136" x="35" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_017" elementRef="e137" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_018" elementRef="e110" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_019" elementRef="e124" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_020" elementRef="e109" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_021" elementRef="e111" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_022" elementRef="e125" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_023" elementRef="e138" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_024" elementRef="e139" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_05_025" elementRef="e140" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_05_001" relationshipRef="r0065" source="n_05_002" target="n_05_001" xsi:type="Relationship" />
+        <connection identifier="c_05_002" relationshipRef="r0066" source="n_05_002" target="n_05_008" xsi:type="Relationship" />
+        <connection identifier="c_05_003" relationshipRef="r0067" source="n_05_018" target="n_05_008" xsi:type="Relationship" />
+        <connection identifier="c_05_004" relationshipRef="r0068" source="n_05_020" target="n_05_014" xsi:type="Relationship" />
+        <connection identifier="c_05_005" relationshipRef="r0069" source="n_05_018" target="n_05_019" xsi:type="Relationship" />
+        <connection identifier="c_05_006" relationshipRef="r0070" source="n_05_018" target="n_05_023" xsi:type="Relationship" />
+        <connection identifier="c_05_007" relationshipRef="r0071" source="n_05_020" target="n_05_023" xsi:type="Relationship" />
+        <connection identifier="c_05_008" relationshipRef="r0072" source="n_05_020" target="n_05_025" xsi:type="Relationship" />
+        <connection identifier="c_05_009" relationshipRef="r0073" source="n_05_020" target="n_05_022" xsi:type="Relationship" />
+        <connection identifier="c_05_010" relationshipRef="r0074" source="n_05_021" target="n_05_024" xsi:type="Relationship" />
+        <connection identifier="c_05_011" relationshipRef="r0075" source="n_05_021" target="n_05_023" xsi:type="Relationship" />
+        <connection identifier="c_05_012" relationshipRef="r0076" source="n_05_002" target="n_05_009" xsi:type="Relationship" />
+        <connection identifier="c_05_013" relationshipRef="r0077" source="n_05_003" target="n_05_010" xsi:type="Relationship" />
+        <connection identifier="c_05_014" relationshipRef="r0078" source="n_05_004" target="n_05_011" xsi:type="Relationship" />
+        <connection identifier="c_05_015" relationshipRef="r0079" source="n_05_005" target="n_05_013" xsi:type="Relationship" />
+        <connection identifier="c_05_016" relationshipRef="r0080" source="n_05_006" target="n_05_014" xsi:type="Relationship" />
+        <connection identifier="c_05_017" relationshipRef="r0081" source="n_05_006" target="n_05_015" xsi:type="Relationship" />
+        <connection identifier="c_05_018" relationshipRef="r0082" source="n_05_006" target="n_05_016" xsi:type="Relationship" />
+        <connection identifier="c_05_019" relationshipRef="r0083" source="n_05_007" target="n_05_017" xsi:type="Relationship" />
+        <connection identifier="c_patch_0042" relationshipRef="r0269" source="n_05_004" target="n_05_012" xsi:type="Relationship" />
+        <connection identifier="c_patch_0043" relationshipRef="r0270" source="n_05_002" target="n_05_012" xsi:type="Relationship" />
+        <connection identifier="c_patch_0044" relationshipRef="r0271" source="n_05_012" target="n_05_018" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_06" xsi:type="Diagram">
+        <name xml:lang="ru">Д2.2 Анализ угроз STRIDE</name>
+        <documentation xml:lang="ru">Шесть классов STRIDE сопоставлены с релевантными мерами. Резервное копирование снижает последствия потери данных, но не предотвращает DoS.</documentation>
+        <node identifier="n_06_001" elementRef="e180" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_002" elementRef="e181" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_003" elementRef="e182" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_004" elementRef="e183" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_005" elementRef="e184" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_006" elementRef="e185" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_007" elementRef="e186" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_008" elementRef="e187" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_009" elementRef="e188" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_010" elementRef="e189" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_011" elementRef="e190" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_012" elementRef="e191" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_013" elementRef="e193" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_014" elementRef="e194" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_015" elementRef="e195" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_016" elementRef="e196" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_017" elementRef="e197" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_06_018" elementRef="e192" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_06_001" relationshipRef="r0084" source="n_06_001" target="n_06_007" xsi:type="Relationship" />
+        <connection identifier="c_06_002" relationshipRef="r0085" source="n_06_002" target="n_06_009" xsi:type="Relationship" />
+        <connection identifier="c_06_003" relationshipRef="r0086" source="n_06_003" target="n_06_010" xsi:type="Relationship" />
+        <connection identifier="c_06_004" relationshipRef="r0087" source="n_06_004" target="n_06_011" xsi:type="Relationship" />
+        <connection identifier="c_06_005" relationshipRef="r0088" source="n_06_005" target="n_06_012" xsi:type="Relationship" />
+        <connection identifier="c_06_006" relationshipRef="r0089" source="n_06_006" target="n_06_008" xsi:type="Relationship" />
+        <connection identifier="c_06_007" relationshipRef="r0090" source="n_06_007" target="n_06_013" xsi:type="Relationship" />
+        <connection identifier="c_06_008" relationshipRef="r0091" source="n_06_008" target="n_06_014" xsi:type="Relationship" />
+        <connection identifier="c_06_009" relationshipRef="r0092" source="n_06_009" target="n_06_015" xsi:type="Relationship" />
+        <connection identifier="c_06_010" relationshipRef="r0093" source="n_06_010" target="n_06_016" xsi:type="Relationship" />
+        <connection identifier="c_06_011" relationshipRef="r0094" source="n_06_012" target="n_06_017" xsi:type="Relationship" />
+        <connection identifier="c_06_012" relationshipRef="r0095" source="n_06_012" target="n_06_018" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_07" xsi:type="Diagram">
+        <name xml:lang="ru">Д2.3 Сценарий регистрации производственной операции</name>
+        <documentation xml:lang="ru">ArchiMate-представление взаимодействия участников и компонентов; это не UML Sequence Diagram. Порядок шагов указан в названиях событий и документации.</documentation>
+        <node identifier="n_07_001" elementRef="e029" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_002" elementRef="e100" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_003" elementRef="e101" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_004" elementRef="e121" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_005" elementRef="e122" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_006" elementRef="e123" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_007" elementRef="e156" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_008" elementRef="e158" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_009" elementRef="e128" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_010" elementRef="e132" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_011" elementRef="e126" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_07_012" elementRef="e127" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_07_001" relationshipRef="r0096" source="n_07_001" target="n_07_002" xsi:type="Relationship" />
+        <connection identifier="c_07_002" relationshipRef="r0065" source="n_07_003" target="n_07_002" xsi:type="Relationship" />
+        <connection identifier="c_07_003" relationshipRef="r0097" source="n_07_003" target="n_07_004" xsi:type="Relationship" />
+        <connection identifier="c_07_004" relationshipRef="r0098" source="n_07_004" target="n_07_005" xsi:type="Relationship" />
+        <connection identifier="c_07_005" relationshipRef="r0099" source="n_07_005" target="n_07_006" xsi:type="Relationship" />
+        <connection identifier="c_07_006" relationshipRef="r0100" source="n_07_007" target="n_07_006" xsi:type="Relationship" />
+        <connection identifier="c_07_007" relationshipRef="r0101" source="n_07_007" target="n_07_009" xsi:type="Relationship" />
+        <connection identifier="c_07_008" relationshipRef="r0102" source="n_07_007" target="n_07_010" xsi:type="Relationship" />
+        <connection identifier="c_07_009" relationshipRef="r0103" source="n_07_006" target="n_07_011" xsi:type="Relationship" />
+        <connection identifier="c_07_010" relationshipRef="r0104" source="n_07_006" target="n_07_012" xsi:type="Relationship" />
+        <connection identifier="c_patch_0045" relationshipRef="r0272" source="n_07_007" target="n_07_008" xsi:type="Relationship" />
+        <connection identifier="c_patch_0046" relationshipRef="r0273" source="n_07_008" target="n_07_009" xsi:type="Relationship" />
+        <connection identifier="c_patch_0047" relationshipRef="r0274" source="n_07_009" target="n_07_010" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_08" xsi:type="Diagram">
+        <name xml:lang="ru">Д3.1 Взаимодействие прикладных компонентов</name>
+        <documentation xml:lang="ru">Единый Flask-монолит содержит функциональные модули; каждый модуль реализует прикладной сервис. ETL и мониторинг показаны отдельными компонентами аналитического контура.</documentation>
+        <node identifier="n_08_001" elementRef="e100" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_002" elementRef="e101" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_003" elementRef="e102" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_004" elementRef="e103" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_005" elementRef="e104" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_006" elementRef="e105" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_007" elementRef="e106" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_008" elementRef="e107" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_009" elementRef="e108" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_010" elementRef="e109" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_011" elementRef="e110" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_012" elementRef="e111" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_013" elementRef="e112" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_014" elementRef="e113" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_015" elementRef="e114" x="845" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_016" elementRef="e115" x="575" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_017" elementRef="e116" x="845" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_018" elementRef="e117" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_019" elementRef="e118" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_020" elementRef="e119" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_021" elementRef="e120" x="35" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_022" elementRef="e128" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_023" elementRef="e138" x="305" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_08_024" elementRef="e139" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_08_001" relationshipRef="r0105" source="n_08_002" target="n_08_003" xsi:type="Relationship" />
+        <connection identifier="c_08_002" relationshipRef="r0106" source="n_08_002" target="n_08_004" xsi:type="Relationship" />
+        <connection identifier="c_08_003" relationshipRef="r0107" source="n_08_002" target="n_08_005" xsi:type="Relationship" />
+        <connection identifier="c_08_004" relationshipRef="r0108" source="n_08_002" target="n_08_006" xsi:type="Relationship" />
+        <connection identifier="c_08_005" relationshipRef="r0109" source="n_08_002" target="n_08_007" xsi:type="Relationship" />
+        <connection identifier="c_08_006" relationshipRef="r0110" source="n_08_002" target="n_08_008" xsi:type="Relationship" />
+        <connection identifier="c_08_007" relationshipRef="r0111" source="n_08_002" target="n_08_009" xsi:type="Relationship" />
+        <connection identifier="c_08_008" relationshipRef="r0112" source="n_08_002" target="n_08_010" xsi:type="Relationship" />
+        <connection identifier="c_08_009" relationshipRef="r0113" source="n_08_003" target="n_08_013" xsi:type="Relationship" />
+        <connection identifier="c_08_010" relationshipRef="r0114" source="n_08_004" target="n_08_014" xsi:type="Relationship" />
+        <connection identifier="c_08_011" relationshipRef="r0115" source="n_08_005" target="n_08_015" xsi:type="Relationship" />
+        <connection identifier="c_08_012" relationshipRef="r0116" source="n_08_006" target="n_08_016" xsi:type="Relationship" />
+        <connection identifier="c_08_013" relationshipRef="r0117" source="n_08_007" target="n_08_017" xsi:type="Relationship" />
+        <connection identifier="c_08_014" relationshipRef="r0118" source="n_08_008" target="n_08_018" xsi:type="Relationship" />
+        <connection identifier="c_08_015" relationshipRef="r0119" source="n_08_009" target="n_08_019" xsi:type="Relationship" />
+        <connection identifier="c_08_016" relationshipRef="r0120" source="n_08_010" target="n_08_020" xsi:type="Relationship" />
+        <connection identifier="c_08_017" relationshipRef="r0121" source="n_08_011" target="n_08_021" xsi:type="Relationship" />
+        <connection identifier="c_08_018" relationshipRef="r0065" source="n_08_002" target="n_08_001" xsi:type="Relationship" />
+        <connection identifier="c_08_019" relationshipRef="r0067" source="n_08_011" target="n_08_022" xsi:type="Relationship" />
+        <connection identifier="c_08_020" relationshipRef="r0070" source="n_08_011" target="n_08_023" xsi:type="Relationship" />
+        <connection identifier="c_08_021" relationshipRef="r0074" source="n_08_012" target="n_08_024" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_09" xsi:type="Diagram">
+        <name xml:lang="ru">Д3.2 Использование приложений ролями</name>
+        <documentation xml:lang="ru">Ролевое использование прикладных сервисов. Связи Assignment показывают ответственность роли за использование сервиса, а не техническую реализацию.</documentation>
+        <node identifier="n_09_001" elementRef="e026" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_002" elementRef="e027" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_003" elementRef="e028" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_004" elementRef="e029" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_005" elementRef="e030" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_006" elementRef="e031" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_007" elementRef="e112" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_008" elementRef="e113" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_009" elementRef="e114" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_010" elementRef="e115" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_011" elementRef="e116" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_012" elementRef="e117" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_013" elementRef="e118" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_014" elementRef="e119" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_09_015" elementRef="e120" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_09_001" relationshipRef="r0122" source="n_09_007" target="n_09_002" xsi:type="Relationship" />
+        <connection identifier="c_09_002" relationshipRef="r0123" source="n_09_014" target="n_09_001" xsi:type="Relationship" />
+        <connection identifier="c_09_003" relationshipRef="r0124" source="n_09_013" target="n_09_001" xsi:type="Relationship" />
+        <connection identifier="c_09_004" relationshipRef="r0125" source="n_09_009" target="n_09_003" xsi:type="Relationship" />
+        <connection identifier="c_09_005" relationshipRef="r0126" source="n_09_008" target="n_09_003" xsi:type="Relationship" />
+        <connection identifier="c_09_006" relationshipRef="r0127" source="n_09_010" target="n_09_004" xsi:type="Relationship" />
+        <connection identifier="c_09_007" relationshipRef="r0128" source="n_09_009" target="n_09_004" xsi:type="Relationship" />
+        <connection identifier="c_09_008" relationshipRef="r0129" source="n_09_012" target="n_09_005" xsi:type="Relationship" />
+        <connection identifier="c_09_009" relationshipRef="r0130" source="n_09_011" target="n_09_006" xsi:type="Relationship" />
+        <connection identifier="c_09_010" relationshipRef="r0131" source="n_09_013" target="n_09_002" xsi:type="Relationship" />
+        <connection identifier="c_09_011" relationshipRef="r0132" source="n_09_015" target="n_09_001" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_10" xsi:type="Diagram">
+        <name xml:lang="ru">Д3.3 Технологический стек</name>
+        <documentation xml:lang="ru">Технологии сгруппированы по использующим их прикладным компонентам; не изображены как единая линейная цепочка.</documentation>
+        <node identifier="n_10_001" elementRef="e154" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_002" elementRef="e155" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_003" elementRef="e156" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_004" elementRef="e158" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_005" elementRef="e162" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_006" elementRef="e164" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_007" elementRef="e101" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_008" elementRef="e110" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_009" elementRef="e109" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_010" elementRef="e111" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_011" elementRef="e159" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_012" elementRef="e163" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_013" elementRef="e160" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_10_014" elementRef="e161" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_10_001" relationshipRef="r0133" source="n_10_002" target="n_10_007" xsi:type="Relationship" />
+        <connection identifier="c_10_002" relationshipRef="r0134" source="n_10_001" target="n_10_007" xsi:type="Relationship" />
+        <connection identifier="c_10_003" relationshipRef="r0135" source="n_10_003" target="n_10_007" xsi:type="Relationship" />
+        <connection identifier="c_10_004" relationshipRef="r0136" source="n_10_006" target="n_10_007" xsi:type="Relationship" />
+        <connection identifier="c_10_005" relationshipRef="r0137" source="n_10_001" target="n_10_008" xsi:type="Relationship" />
+        <connection identifier="c_10_006" relationshipRef="r0138" source="n_10_005" target="n_10_008" xsi:type="Relationship" />
+        <connection identifier="c_10_007" relationshipRef="r0139" source="n_10_009" target="n_10_004" xsi:type="Relationship" />
+        <connection identifier="c_10_008" relationshipRef="r0140" source="n_10_010" target="n_10_004" xsi:type="Relationship" />
+        <connection identifier="c_10_009" relationshipRef="r0141" source="n_10_011" target="n_10_007" xsi:type="Relationship" />
+        <connection identifier="c_10_010" relationshipRef="r0142" source="n_10_012" target="n_10_008" xsi:type="Relationship" />
+        <connection identifier="c_10_011" relationshipRef="r0143" source="n_10_004" target="n_10_013" xsi:type="Relationship" />
+        <connection identifier="c_10_012" relationshipRef="r0144" source="n_10_004" target="n_10_014" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_11" xsi:type="Diagram">
+        <name xml:lang="ru">Д3.4 Размещение и технологическая инфраструктура</name>
+        <documentation xml:lang="ru">Логическое размещение. Узлы приложения, БД и ETL могут быть физически совмещены в учебном прототипе; схема не утверждает обязательное наличие трёх физических серверов.</documentation>
+        <node identifier="n_11_001" elementRef="e150" x="35" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_002" elementRef="e151" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_003" elementRef="e152" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_004" elementRef="e153" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_005" elementRef="e154" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_006" elementRef="e155" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_007" elementRef="e156" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_008" elementRef="e157" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_009" elementRef="e158" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_010" elementRef="e159" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_011" elementRef="e160" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_012" elementRef="e161" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_013" elementRef="e165" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_014" elementRef="e166" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_015" elementRef="e162" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_11_016" elementRef="e163" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_11_001" relationshipRef="r0145" source="n_11_001" target="n_11_002" xsi:type="Relationship" />
+        <connection identifier="c_11_002" relationshipRef="r0146" source="n_11_002" target="n_11_003" xsi:type="Relationship" />
+        <connection identifier="c_11_003" relationshipRef="r0147" source="n_11_003" target="n_11_004" xsi:type="Relationship" />
+        <connection identifier="c_11_004" relationshipRef="r0148" source="n_11_003" target="n_11_005" xsi:type="Relationship" />
+        <connection identifier="c_11_005" relationshipRef="r0149" source="n_11_003" target="n_11_006" xsi:type="Relationship" />
+        <connection identifier="c_11_006" relationshipRef="r0150" source="n_11_003" target="n_11_007" xsi:type="Relationship" />
+        <connection identifier="c_11_007" relationshipRef="r0151" source="n_11_010" target="n_11_003" xsi:type="Relationship" />
+        <connection identifier="c_11_008" relationshipRef="r0152" source="n_11_008" target="n_11_009" xsi:type="Relationship" />
+        <connection identifier="c_11_009" relationshipRef="r0143" source="n_11_009" target="n_11_011" xsi:type="Relationship" />
+        <connection identifier="c_11_010" relationshipRef="r0144" source="n_11_009" target="n_11_012" xsi:type="Relationship" />
+        <connection identifier="c_11_011" relationshipRef="r0153" source="n_11_013" target="n_11_005" xsi:type="Relationship" />
+        <connection identifier="c_11_012" relationshipRef="r0154" source="n_11_013" target="n_11_015" xsi:type="Relationship" />
+        <connection identifier="c_11_013" relationshipRef="r0155" source="n_11_016" target="n_11_013" xsi:type="Relationship" />
+        <connection identifier="c_11_014" relationshipRef="r0156" source="n_11_013" target="n_11_014" xsi:type="Relationship" />
+        <connection identifier="c_11_015" relationshipRef="r0157" source="n_11_016" target="n_11_011" xsi:type="Relationship" />
+        <connection identifier="c_11_016" relationshipRef="r0158" source="n_11_016" target="n_11_012" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_12" xsi:type="Diagram">
+        <name xml:lang="ru">Д3.5 Прослеживаемость FR-01–FR-18 до компонентов</name>
+        <documentation xml:lang="ru">Полный перечень 18 функциональных требований. FR-18 реализуется только как проектируемая функция резервного копирования; расширенные функции аналитики также могут иметь ограниченную реализацию.</documentation>
+        <node identifier="n_12_001" elementRef="f01" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_002" elementRef="f02" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_003" elementRef="f03" x="1385" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_004" elementRef="f04" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_005" elementRef="f05" x="575" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_006" elementRef="f06" x="35" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_007" elementRef="f07" x="305" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_008" elementRef="f08" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_009" elementRef="f09" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_010" elementRef="f10" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_011" elementRef="f11" x="1385" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_012" elementRef="f12" x="1115" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_013" elementRef="f13" x="1385" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_014" elementRef="f14" x="1385" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_015" elementRef="f15" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_016" elementRef="f16" x="1115" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_017" elementRef="f17" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_018" elementRef="f18" x="845" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_019" elementRef="e102" x="845" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_020" elementRef="e103" x="1385" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_021" elementRef="e104" x="305" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_022" elementRef="e105" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_023" elementRef="e106" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_024" elementRef="e107" x="1115" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_025" elementRef="e108" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_026" elementRef="e109" x="1115" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_027" elementRef="e110" x="575" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_028" elementRef="e192" x="1115" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_029" elementRef="tbl01" x="1115" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_030" elementRef="tbl02" x="845" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_031" elementRef="tbl03" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_032" elementRef="tbl04" x="305" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_033" elementRef="tbl05" x="575" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_034" elementRef="tbl06" x="1385" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_035" elementRef="tbl07" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_036" elementRef="tbl08" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_037" elementRef="tbl09" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_038" elementRef="tbl10" x="35" y="861" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_039" elementRef="tbl11" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_040" elementRef="tbl12" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_041" elementRef="tbl13" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_042" elementRef="tbl14" x="35" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_043" elementRef="tbl15" x="1385" y="625" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_044" elementRef="tbl16" x="845" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_045" elementRef="tbl17" x="1115" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_046" elementRef="tbl18" x="1115" y="743" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_12_047" elementRef="tbl19" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_12_001" relationshipRef="r0159" source="n_12_019" target="n_12_001" xsi:type="Relationship" />
+        <connection identifier="c_12_002" relationshipRef="r0160" source="n_12_019" target="n_12_002" xsi:type="Relationship" />
+        <connection identifier="c_12_003" relationshipRef="r0161" source="n_12_020" target="n_12_003" xsi:type="Relationship" />
+        <connection identifier="c_12_004" relationshipRef="r0162" source="n_12_022" target="n_12_004" xsi:type="Relationship" />
+        <connection identifier="c_12_005" relationshipRef="r0163" source="n_12_021" target="n_12_005" xsi:type="Relationship" />
+        <connection identifier="c_12_006" relationshipRef="r0164" source="n_12_021" target="n_12_006" xsi:type="Relationship" />
+        <connection identifier="c_12_007" relationshipRef="r0165" source="n_12_021" target="n_12_007" xsi:type="Relationship" />
+        <connection identifier="c_12_008" relationshipRef="r0166" source="n_12_022" target="n_12_008" xsi:type="Relationship" />
+        <connection identifier="c_12_009" relationshipRef="r0167" source="n_12_022" target="n_12_009" xsi:type="Relationship" />
+        <connection identifier="c_12_010" relationshipRef="r0168" source="n_12_023" target="n_12_010" xsi:type="Relationship" />
+        <connection identifier="c_12_011" relationshipRef="r0169" source="n_12_024" target="n_12_011" xsi:type="Relationship" />
+        <connection identifier="c_12_012" relationshipRef="r0170" source="n_12_024" target="n_12_012" xsi:type="Relationship" />
+        <connection identifier="c_12_013" relationshipRef="r0171" source="n_12_024" target="n_12_013" xsi:type="Relationship" />
+        <connection identifier="c_12_014" relationshipRef="r0172" source="n_12_026" target="n_12_014" xsi:type="Relationship" />
+        <connection identifier="c_12_015" relationshipRef="r0173" source="n_12_026" target="n_12_015" xsi:type="Relationship" />
+        <connection identifier="c_12_016" relationshipRef="r0174" source="n_12_026" target="n_12_016" xsi:type="Relationship" />
+        <connection identifier="c_12_017" relationshipRef="r0175" source="n_12_025" target="n_12_017" xsi:type="Relationship" />
+        <connection identifier="c_12_018" relationshipRef="r0176" source="n_12_028" target="n_12_018" xsi:type="Relationship" />
+        <connection identifier="c_12_019" relationshipRef="r0177" source="n_12_020" target="n_12_029" xsi:type="Relationship" />
+        <connection identifier="c_12_020" relationshipRef="r0178" source="n_12_019" target="n_12_030" xsi:type="Relationship" />
+        <connection identifier="c_12_021" relationshipRef="r0179" source="n_12_019" target="n_12_031" xsi:type="Relationship" />
+        <connection identifier="c_12_022" relationshipRef="r0180" source="n_12_021" target="n_12_032" xsi:type="Relationship" />
+        <connection identifier="c_12_023" relationshipRef="r0181" source="n_12_021" target="n_12_033" xsi:type="Relationship" />
+        <connection identifier="c_12_024" relationshipRef="r0182" source="n_12_020" target="n_12_034" xsi:type="Relationship" />
+        <connection identifier="c_12_025" relationshipRef="r0183" source="n_12_022" target="n_12_035" xsi:type="Relationship" />
+        <connection identifier="c_12_026" relationshipRef="r0184" source="n_12_022" target="n_12_036" xsi:type="Relationship" />
+        <connection identifier="c_12_027" relationshipRef="r0185" source="n_12_021" target="n_12_037" xsi:type="Relationship" />
+        <connection identifier="c_12_028" relationshipRef="r0186" source="n_12_021" target="n_12_038" xsi:type="Relationship" />
+        <connection identifier="c_12_029" relationshipRef="r0187" source="n_12_022" target="n_12_039" xsi:type="Relationship" />
+        <connection identifier="c_12_030" relationshipRef="r0188" source="n_12_022" target="n_12_040" xsi:type="Relationship" />
+        <connection identifier="c_12_031" relationshipRef="r0189" source="n_12_022" target="n_12_041" xsi:type="Relationship" />
+        <connection identifier="c_12_032" relationshipRef="r0190" source="n_12_023" target="n_12_042" xsi:type="Relationship" />
+        <connection identifier="c_12_033" relationshipRef="r0191" source="n_12_024" target="n_12_043" xsi:type="Relationship" />
+        <connection identifier="c_12_034" relationshipRef="r0192" source="n_12_024" target="n_12_044" xsi:type="Relationship" />
+        <connection identifier="c_12_035" relationshipRef="r0193" source="n_12_024" target="n_12_045" xsi:type="Relationship" />
+        <connection identifier="c_12_036" relationshipRef="r0194" source="n_12_024" target="n_12_046" xsi:type="Relationship" />
+        <connection identifier="c_12_037" relationshipRef="r0195" source="n_12_025" target="n_12_047" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_13" xsi:type="Diagram">
+        <name xml:lang="ru">Д4.1 Архитектурные решения ADR</name>
+        <documentation xml:lang="ru">Свод архитектурных решений и их последствий. Подробные контекст, альтернативы и критерии выбора должны быть раскрыты в текстовых ADR, а не подменяться одной связью.</documentation>
+        <node identifier="n_13_001" elementRef="a01" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_002" elementRef="a02" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_003" elementRef="a03" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_004" elementRef="a04" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_005" elementRef="a05" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_006" elementRef="a06" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_007" elementRef="a07" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_008" elementRef="a08" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_009" elementRef="o01" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_010" elementRef="o02" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_011" elementRef="o03" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_012" elementRef="o04" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_013" elementRef="e101" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_014" elementRef="e158" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_015" elementRef="e160" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_016" elementRef="e161" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_017" elementRef="e110" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_018" elementRef="e194" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_13_019" elementRef="e156" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_13_001" relationshipRef="r0196" source="n_13_001" target="n_13_009" xsi:type="Relationship" />
+        <connection identifier="c_13_002" relationshipRef="r0197" source="n_13_002" target="n_13_009" xsi:type="Relationship" />
+        <connection identifier="c_13_003" relationshipRef="r0198" source="n_13_003" target="n_13_010" xsi:type="Relationship" />
+        <connection identifier="c_13_004" relationshipRef="r0199" source="n_13_004" target="n_13_010" xsi:type="Relationship" />
+        <connection identifier="c_13_005" relationshipRef="r0200" source="n_13_005" target="n_13_011" xsi:type="Relationship" />
+        <connection identifier="c_13_006" relationshipRef="r0201" source="n_13_006" target="n_13_011" xsi:type="Relationship" />
+        <connection identifier="c_13_007" relationshipRef="r0202" source="n_13_007" target="n_13_012" xsi:type="Relationship" />
+        <connection identifier="c_13_008" relationshipRef="r0203" source="n_13_008" target="n_13_010" xsi:type="Relationship" />
+        <connection identifier="c_13_009" relationshipRef="r0204" source="n_13_001" target="n_13_013" xsi:type="Relationship" />
+        <connection identifier="c_13_010" relationshipRef="r0205" source="n_13_003" target="n_13_014" xsi:type="Relationship" />
+        <connection identifier="c_13_011" relationshipRef="r0206" source="n_13_004" target="n_13_015" xsi:type="Relationship" />
+        <connection identifier="c_13_012" relationshipRef="r0207" source="n_13_005" target="n_13_016" xsi:type="Relationship" />
+        <connection identifier="c_13_013" relationshipRef="r0208" source="n_13_006" target="n_13_017" xsi:type="Relationship" />
+        <connection identifier="c_13_014" relationshipRef="r0209" source="n_13_007" target="n_13_018" xsi:type="Relationship" />
+        <connection identifier="c_13_015" relationshipRef="r0210" source="n_13_008" target="n_13_019" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_14" xsi:type="Diagram">
+        <name xml:lang="ru">Д5.1 Управленческая аналитика и звёздная схема</name>
+        <documentation xml:lang="ru">Операционные источники поступают в ETL, затем в единый слой аналитических фактов и измерений. Из этого слоя данные загружаются в пять фактовых таблиц; каждая факт-таблица связана со своими измерениями. Измерения повторно размещены рядом с фактами только для читаемости схемы.</documentation>
+        <node identifier="n_14_001" elementRef="e128" x="25" y="25" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_002" elementRef="e134" x="300" y="125" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_003" elementRef="e110" x="300" y="25" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_004" elementRef="e124" x="25" y="125" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_005" elementRef="e125" x="850" y="125" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_006" elementRef="e138" x="575" y="245" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_007" elementRef="e109" x="850" y="25" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_008" elementRef="e111" x="575" y="125" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_009" elementRef="e140" x="1125" y="25" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_015" elementRef="x01" x="115" y="405" w="170" h="64" xsi:type="Element" />
+        <node identifier="n_14_016" elementRef="x02" x="545" y="405" w="170" h="64" xsi:type="Element" />
+        <node identifier="n_14_017" elementRef="x03" x="975" y="405" w="170" h="64" xsi:type="Element" />
+        <node identifier="n_14_018" elementRef="x04" x="330" y="695" w="170" h="64" xsi:type="Element" />
+        <node identifier="n_14_019" elementRef="x05" x="760" y="695" w="170" h="64" xsi:type="Element" />
+        <node identifier="n_14_020" elementRef="e139" x="1125" y="125" w="235" h="72" xsi:type="Element" />
+        <node identifier="n_14_021" elementRef="d01" x="25" y="330" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_022" elementRef="d02" x="215" y="330" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_023" elementRef="d03" x="25" y="495" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_024" elementRef="d04" x="215" y="495" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_025" elementRef="d01" x="455" y="330" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_026" elementRef="d02" x="455" y="495" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_027" elementRef="d03" x="645" y="495" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_028" elementRef="d05" x="645" y="330" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_029" elementRef="d01" x="885" y="330" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_030" elementRef="d02" x="1075" y="330" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_031" elementRef="d03" x="885" y="495" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_032" elementRef="d04" x="1075" y="495" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_033" elementRef="d01" x="240" y="620" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_034" elementRef="d02" x="240" y="785" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_035" elementRef="d05" x="430" y="620" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_036" elementRef="d01" x="670" y="620" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_037" elementRef="d02" x="670" y="785" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_038" elementRef="d03" x="860" y="785" w="160" h="58" xsi:type="Element" />
+        <node identifier="n_14_039" elementRef="d05" x="860" y="620" w="160" h="58" xsi:type="Element" />
+        <connection identifier="c_14_001" relationshipRef="r0067" source="n_14_001" target="n_14_003" xsi:type="Relationship" />
+        <connection identifier="c_14_003" relationshipRef="r0069" source="n_14_003" target="n_14_004" xsi:type="Relationship" />
+        <connection identifier="c_14_004" relationshipRef="r0070" source="n_14_003" target="n_14_006" xsi:type="Relationship" />
+        <connection identifier="c_14_005" relationshipRef="r0071" source="n_14_007" target="n_14_006" xsi:type="Relationship" />
+        <connection identifier="c_14_006" relationshipRef="r0072" source="n_14_007" target="n_14_009" xsi:type="Relationship" />
+        <connection identifier="c_14_007" relationshipRef="r0073" source="n_14_005" target="n_14_007" xsi:type="Relationship" />
+        <connection identifier="c_14_008" relationshipRef="r0074" source="n_14_008" target="n_14_020" xsi:type="Relationship" />
+        <connection identifier="c_14_012" relationshipRef="r0213" source="n_14_015" target="n_14_021" xsi:type="Relationship" />
+        <connection identifier="c_14_013" relationshipRef="r0214" source="n_14_015" target="n_14_022" xsi:type="Relationship" />
+        <connection identifier="c_14_014" relationshipRef="r0215" source="n_14_015" target="n_14_023" xsi:type="Relationship" />
+        <connection identifier="c_14_015" relationshipRef="r0216" source="n_14_015" target="n_14_024" xsi:type="Relationship" />
+        <connection identifier="c_14_018" relationshipRef="r0219" source="n_14_016" target="n_14_025" xsi:type="Relationship" />
+        <connection identifier="c_14_019" relationshipRef="r0220" source="n_14_016" target="n_14_026" xsi:type="Relationship" />
+        <connection identifier="c_14_020" relationshipRef="r0221" source="n_14_016" target="n_14_027" xsi:type="Relationship" />
+        <connection identifier="c_14_021" relationshipRef="r0222" source="n_14_016" target="n_14_028" xsi:type="Relationship" />
+        <connection identifier="c_14_024" relationshipRef="r0225" source="n_14_017" target="n_14_029" xsi:type="Relationship" />
+        <connection identifier="c_14_025" relationshipRef="r0226" source="n_14_017" target="n_14_030" xsi:type="Relationship" />
+        <connection identifier="c_14_026" relationshipRef="r0227" source="n_14_017" target="n_14_031" xsi:type="Relationship" />
+        <connection identifier="c_14_027" relationshipRef="r0228" source="n_14_017" target="n_14_032" xsi:type="Relationship" />
+        <connection identifier="c_14_030" relationshipRef="r0231" source="n_14_018" target="n_14_033" xsi:type="Relationship" />
+        <connection identifier="c_14_031" relationshipRef="r0232" source="n_14_018" target="n_14_034" xsi:type="Relationship" />
+        <connection identifier="c_14_032" relationshipRef="r0233" source="n_14_018" target="n_14_035" xsi:type="Relationship" />
+        <connection identifier="c_14_035" relationshipRef="r0236" source="n_14_019" target="n_14_036" xsi:type="Relationship" />
+        <connection identifier="c_14_036" relationshipRef="r0237" source="n_14_019" target="n_14_037" xsi:type="Relationship" />
+        <connection identifier="c_14_037" relationshipRef="r0238" source="n_14_019" target="n_14_038" xsi:type="Relationship" />
+        <connection identifier="c_14_038" relationshipRef="r0239" source="n_14_019" target="n_14_039" xsi:type="Relationship" />
+      <connection identifier="c_14_045" relationshipRef="r9001" source="n_14_006" target="n_14_015" xsi:type="Relationship" /><connection identifier="c_14_046" relationshipRef="r9002" source="n_14_006" target="n_14_016" xsi:type="Relationship" /><connection identifier="c_14_047" relationshipRef="r9003" source="n_14_006" target="n_14_017" xsi:type="Relationship" /><connection identifier="c_14_048" relationshipRef="r9004" source="n_14_006" target="n_14_018" xsi:type="Relationship" /><connection identifier="c_14_049" relationshipRef="r9005" source="n_14_006" target="n_14_019" xsi:type="Relationship" /></view>
+      <view identifier="view_15" xsi:type="Diagram">
+        <name xml:lang="ru">Д5.2 Техническая архитектура</name>
+        <documentation xml:lang="ru">Разделение OLTP, ETL и аналитического контура. Компоненты обращаются к данным через Access; технологии показаны отдельно на Д3.3 и размещение — на Д3.4.</documentation>
+        <node identifier="n_15_001" elementRef="e100" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_002" elementRef="e101" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_003" elementRef="e123" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_004" elementRef="e128" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_005" elementRef="e156" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_006" elementRef="e158" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_007" elementRef="e160" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_008" elementRef="e110" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_009" elementRef="e162" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_010" elementRef="e163" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_011" elementRef="e161" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_012" elementRef="e109" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_013" elementRef="e111" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_014" elementRef="e125" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_015" elementRef="e138" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_016" elementRef="e139" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_15_017" elementRef="e140" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_15_001" relationshipRef="r0065" source="n_15_002" target="n_15_001" xsi:type="Relationship" />
+        <connection identifier="c_15_002" relationshipRef="r0240" source="n_15_002" target="n_15_003" xsi:type="Relationship" />
+        <connection identifier="c_15_003" relationshipRef="r0241" source="n_15_002" target="n_15_005" xsi:type="Relationship" />
+        <connection identifier="c_15_004" relationshipRef="r0242" source="n_15_005" target="n_15_006" xsi:type="Relationship" />
+        <connection identifier="c_15_005" relationshipRef="r0143" source="n_15_006" target="n_15_007" xsi:type="Relationship" />
+        <connection identifier="c_15_006" relationshipRef="r0243" source="n_15_008" target="n_15_006" xsi:type="Relationship" />
+        <connection identifier="c_15_007" relationshipRef="r0244" source="n_15_008" target="n_15_009" xsi:type="Relationship" />
+        <connection identifier="c_15_008" relationshipRef="r0245" source="n_15_008" target="n_15_010" xsi:type="Relationship" />
+        <connection identifier="c_15_009" relationshipRef="r0246" source="n_15_008" target="n_15_011" xsi:type="Relationship" />
+        <connection identifier="c_15_010" relationshipRef="r0071" source="n_15_012" target="n_15_015" xsi:type="Relationship" />
+        <connection identifier="c_15_011" relationshipRef="r0071" source="n_15_012" target="n_15_015" xsi:type="Relationship" />
+        <connection identifier="c_15_012" relationshipRef="r0072" source="n_15_012" target="n_15_017" xsi:type="Relationship" />
+        <connection identifier="c_15_013" relationshipRef="r0073" source="n_15_012" target="n_15_014" xsi:type="Relationship" />
+        <connection identifier="c_15_014" relationshipRef="r0074" source="n_15_013" target="n_15_016" xsi:type="Relationship" />
+        <connection identifier="c_15_015" relationshipRef="r0075" source="n_15_013" target="n_15_015" xsi:type="Relationship" />
+        <connection identifier="c_patch_0048" relationshipRef="r0275" source="n_15_006" target="n_15_004" xsi:type="Relationship" />
+        <connection identifier="c_patch_0049" relationshipRef="r0276" source="n_15_005" target="n_15_004" xsi:type="Relationship" />
+        <connection identifier="c_patch_0050" relationshipRef="r0277" source="n_15_008" target="n_15_004" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_16" xsi:type="Diagram">
+        <name xml:lang="ru">Д5.3 Соответствие требованиям информационной безопасности</name>
+        <documentation xml:lang="ru">Разделены реализованные меры и проектируемое резервное копирование. Связи Realization направлены от механизма реализации к требованию.</documentation>
+        <node identifier="n_16_001" elementRef="e100" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_002" elementRef="e101" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_003" elementRef="f02" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_004" elementRef="f17" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_005" elementRef="f18" x="305" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_006" elementRef="n01" x="35" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_007" elementRef="n02" x="845" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_008" elementRef="n03" x="845" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_009" elementRef="n04" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_010" elementRef="n05" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_011" elementRef="n06" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_012" elementRef="e193" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_013" elementRef="e194" x="845" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_014" elementRef="e195" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_015" elementRef="e196" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_016" elementRef="e197" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_017" elementRef="e192" x="575" y="507" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_018" elementRef="e137" x="845" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_16_019" elementRef="e158" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_16_001" relationshipRef="r0247" source="n_16_012" target="n_16_003" xsi:type="Relationship" />
+        <connection identifier="c_16_002" relationshipRef="r0248" source="n_16_013" target="n_16_003" xsi:type="Relationship" />
+        <connection identifier="c_16_003" relationshipRef="r0249" source="n_16_014" target="n_16_008" xsi:type="Relationship" />
+        <connection identifier="c_16_004" relationshipRef="r0250" source="n_16_013" target="n_16_009" xsi:type="Relationship" />
+        <connection identifier="c_16_005" relationshipRef="r0251" source="n_16_015" target="n_16_004" xsi:type="Relationship" />
+        <connection identifier="c_16_006" relationshipRef="r0176" source="n_16_017" target="n_16_005" xsi:type="Relationship" />
+        <connection identifier="c_16_007" relationshipRef="r0252" source="n_16_016" target="n_16_006" xsi:type="Relationship" />
+        <connection identifier="c_16_008" relationshipRef="r0253" source="n_16_001" target="n_16_010" xsi:type="Relationship" />
+        <connection identifier="c_16_009" relationshipRef="r0254" source="n_16_002" target="n_16_011" xsi:type="Relationship" />
+        <connection identifier="c_16_010" relationshipRef="r0255" source="n_16_012" target="n_16_019" xsi:type="Relationship" />
+        <connection identifier="c_16_011" relationshipRef="r0256" source="n_16_014" target="n_16_019" xsi:type="Relationship" />
+        <connection identifier="c_16_012" relationshipRef="r0257" source="n_16_015" target="n_16_018" xsi:type="Relationship" />
+        <connection identifier="c_16_013" relationshipRef="r0258" source="n_16_017" target="n_16_019" xsi:type="Relationship" />
+        <connection identifier="c_patch_0051" relationshipRef="r0278" source="n_16_014" target="n_16_007" xsi:type="Relationship" />
+        <connection identifier="c_patch_0052" relationshipRef="r0279" source="n_16_017" target="n_16_007" xsi:type="Relationship" />
+        <connection identifier="c_patch_0053" relationshipRef="r0280" source="n_16_016" target="n_16_007" xsi:type="Relationship" />
+      </view>
+      <view identifier="view_17" xsi:type="Diagram">
+        <name xml:lang="ru">Д5.4 Сквозная прослеживаемость</name>
+        <documentation xml:lang="ru">Пример сквозной цепочки для производства: потребность бизнеса → процесс → требование → компонент → операционные данные → ETL → аналитический факт → показатель → тест → критерий приёмки. Дополнительные цепочки для закупок, продаж, качества и ИБ отражены на Д3.5, Д5.1 и Д5.3.</documentation>
+        <node identifier="n_17_001" elementRef="v01" x="305" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_002" elementRef="e036" x="575" y="35" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_003" elementRef="f09" x="305" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_004" elementRef="e105" x="305" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_005" elementRef="e132" x="575" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_006" elementRef="e110" x="305" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_007" elementRef="x02" x="575" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_008" elementRef="v02" x="575" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_009" elementRef="v03" x="35" y="271" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_010" elementRef="v04" x="35" y="389" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_011" elementRef="e137" x="35" y="153" w="235" h="78" xsi:type="Element" />
+        <node identifier="n_17_012" elementRef="e196" x="35" y="35" w="235" h="78" xsi:type="Element" />
+        <connection identifier="c_17_001" relationshipRef="r0259" source="n_17_001" target="n_17_002" xsi:type="Relationship" />
+        <connection identifier="c_17_002" relationshipRef="r0260" source="n_17_002" target="n_17_003" xsi:type="Relationship" />
+        <connection identifier="c_17_003" relationshipRef="r0167" source="n_17_004" target="n_17_003" xsi:type="Relationship" />
+        <connection identifier="c_17_004" relationshipRef="r0261" source="n_17_004" target="n_17_005" xsi:type="Relationship" />
+        <connection identifier="c_17_005" relationshipRef="r0262" source="n_17_006" target="n_17_005" xsi:type="Relationship" />
+        <connection identifier="c_17_006" relationshipRef="r0217" source="n_17_006" target="n_17_007" xsi:type="Relationship" />
+        <connection identifier="c_17_007" relationshipRef="r0263" source="n_17_007" target="n_17_008" xsi:type="Relationship" />
+        <connection identifier="c_17_008" relationshipRef="r0264" source="n_17_004" target="n_17_009" xsi:type="Relationship" />
+        <connection identifier="c_17_009" relationshipRef="r0265" source="n_17_009" target="n_17_010" xsi:type="Relationship" />
+        <connection identifier="c_17_010" relationshipRef="r0257" source="n_17_012" target="n_17_011" xsi:type="Relationship" />
+      </view>
+    </diagrams>
+  </views>
+</model>
